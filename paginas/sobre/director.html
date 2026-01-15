@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPIIK-NV</title>
+
+    <!-- Links que sustentam o index do site -->
+    <link rel="stylesheet" href="../../estilos/style.css">
+    <link rel="shortcut icon" href="../../ipikk.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <!-- Links para o sistema de login -->
+    <link rel="stylesheet" href="../../estilos/login.css">
+    
+
+    <!-- Links para Sobre / capacidade e infraestrutura -->
+    <style>
+        header{
+            background-color: white;
+        }
+        header .nav-menu a{
+            color: black;
+        }
+        body{
+            background-image: none;
+        }
+        .director-profile {
+    background-color: #f9fafb;
+    padding: 60px 20px;
+    font-family: Arial, sans-serif;
+    color: #1f2937;
+}
+
+.containe {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: justify;
+}
+.director-profile{
+    margin-top: 50px;
+}
+
+/* HEADER DO PERFIL */
+.profile-header {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.profile-photo img {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 4px solid #1e3a8a;
+    object-fit: cover;
+    margin-bottom: 50px;
+}
+
+.profile-basic{
+    margin-left: 100px;
+}
+
+.profile-basic h1 {
+    font-size: 28px;
+    color: #1e3a8a;
+    margin-bottom: 6px;
+}
+
+.profile-basic .role {
+    font-size: 16px;
+    color: #3b82f6;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.profile-basic p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* SEÇÕES DE INFORMAÇÃO */
+.profile-section {
+    margin-bottom: 30px;
+}
+
+.profile-section h2 {
+    font-size: 20px;
+    color: #1e3a8a;
+    border-bottom: 3px solid #3b82f6;
+    display: inline-block;
+    padding-bottom: 4px;
+    margin-bottom: 15px;
+}
+
+.profile-section ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.profile-section ul li {
+    margin-bottom: 10px;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-basic {
+        text-align: center;
+        margin-left: 0px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-photo img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .profile-basic h1 {
+        font-size: 22px;
+    }
+
+    .profile-section h2 {
+        font-size: 18px;
+    }
+
+    .profile-section ul li {
+        font-size: 14px;
+    }
+}
+    #sobre{
+            background-color: white;
+            margin-top: 120px;
+            margin-bottom: 50px;
+        }
+
+        .sobre {
+            margin-top: 120px;
+            text-align: center;
+            /*background: linear-gradient(180deg, #7abdeb 0%, #1e3a8a     100%);*/
+            animation: fadeDown 1s ease forwards;
+            opacity: 0;
+            height: 400px;
+            background-image: url(../../img/escola_ipikk.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            border-top: 5px solid #1e3a8a;
+        }
+
+        .sobre h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+        }
+
+        #teste{
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeDown {
+            0% {opacity: 0; transform: translateY(-40px);}100% {opacity:1; transform: translateY(0);}
+        }
+
+        @media (max-width: 1024px) {
+    .sobre{
+        margin-top: 105px;
+        height: 200px;
+    }.sobre h1{
+        font-size: 30px;
+    }}
+    </style>
+    
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../../ipikk.png" alt="">
+        </div>
+        <div class="mobile-menu">☰</div>
+        <div class="nav">
+            <ul class="nav-menu" type="none">
+                 <a href="../../index.html">
+                     <li onclick="scrollToSection('../inicio')" > <a href="../../index.html" class="has-underline">Início</a></li>
+                 </a>
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" onclick="scrollToSection('cursos-tecnicos')">Oferta Formativa</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="#">Construção Civil</a>
+        
+                            <ul class="submenu2" class="cc">
+                                <li><a href="../../cursos/construcao_civil.html">Técnicas De Obras De Construção Civil</a></li>
+                                <li><a href="../../cursos/desenhador_projetista.html">Desenhador Projectista</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Eletricidade</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="../../cursos/electricidade.html">Energia E Instalações elétricas</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Mecânica</a>
+        
+                            <ul class="submenu2" class="fc">
+                                <li><a href="../../cursos/frio_climatizacao.html">Frio E Climatização</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Informática</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="../../cursos/gsi.html">Gestão De Sistemas Informáticos</a></li>
+                                <li><a href="../../cursos/informatica.html">Técnico De Informática</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="#">Tecnologias de Móveis</a>
+        
+                            <ul class="submenu2" class="tm">
+                                <li><a href="../../cursos/tecnico_moveis.html">Técnico Em Tecnologia De Móveis</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" class="nav-link" >Sobre</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="sobre.html" class="nav-link">Quem Somos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Institucional</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="director.html">Perfil do director</a></li>
+                                <li><a href="orgaos.html">Orgãos Directivos</a></li>
+                                <li><a href="ex-director.html">Ex-Director</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="normativos.html">Normativos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Alumni</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="percurso.html">Percurso</a></li>
+                                <li><a href="galeria_alumni.html">Galeria de Alumni</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="escolas_filiadas.html">Escolas Filiadas</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                    <li onclick="scrollToSection('noticias')" ><a href="../noticia.html" class="has-underline">Notícias</a></li>
+                <li ><a href="../galeria.html" class="has-underline"  class="nav-link">Galerias</a></li>
+                <li ><a href="../bibloteca.html" class="has-underline"  class="nav-link">Biblioteca</a></li>
+                    <li onclick="scrollToSection('contato')" ><a href="../../index.html#contato" class="has-underline">Contactos</a></li>
+            </ul>
+            <div class="bot"><a href="#" class="area-restrita" id="open-login">ÁREA RESTRITA</a></div>
+        </div>
+    </header>
+
+    <!-- Botão que leva ao topo -->
+    <div id="topo"><i>&#9650;</i></div>
+
+    <main>
+        <div class="sobre">
+            <div id="teste"><h1>Perfil do Director Geral</h1></div>
+        </div>
+    <section class="director-profile">
+        <div class="containe">
+        <div class="profile-header">
+            <div class="profile-photo">
+                <img src="../../img/sobre/direc.PNG" alt="Ferreira Manuel Fragoso">
+            </div>
+            <div class="profile-basic">
+                <h1>Ferreira Manuel Fragoso</h1>
+                <p class="role">Director Geral</p>
+                <p><strong>Data de Nascimento:</strong> 27 de Julho de 1971</p>
+                <p><strong>Naturalidade:</strong> Cazengo, Cuanza-Norte</p>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>Qualificações</h2>
+            <ul>
+                <li>Doutorado em Ciências Pedagógicas (Grau Científico de DOUTOR), com a classificação Final Excelente, pelo Instituto Central de Ciências Pedagógicas de Havana.</li>
+                <li>Pós Graduado em Direito das Sociedades pela Universidade Federal de Fluminense – Brasil.</li>
+                <li>Licenciado em Pedagogia, Variante de Gestão e Inspecção da Educação – Instituto Superior de Ciências da Educação de Luanda – ISCED-Luanda- UAN.</li>
+            </ul>
+        </div>
+
+        <div class="profile-section">
+            <h2>Experiência Profissional</h2>
+            <ul>
+                <li>Desde 23/10/2018 até o momento - Director do Instituto Politécnico Industrial do Kilamba – Kiaxi Nº 8056 “Nova Vida”.</li>
+                <li>2017-2018 – Responsável do Gabinete de Comunicação Institucional e Imprensa – MESCTI.</li>
+                <li>2017 – Director Nacional do Gabinete de Comunicação Institucional e Imprensa - MESCTI.</li>
+                <li>2014–2017: Chefe de Departamento de Apoio e Supervisão Metodológica – Direcção Nacional de Formação Graduada - MES.</li>
+                <li>2013–2014: Chefe de Departamento de Recursos Humanos, TIC – Instituto Nacional de Avaliação e Reconhecimento de Estudos do Ensino Superior - MES.</li>
+            </ul>
+        </div>
+
+        <div class="profile-section">
+            <h2>Outras Infornações</h2>
+            <ul>
+                <li>2009: Reconhecimento Público, na Cerimónia de Outorga de Certificados e Diplomas da UAN, como Melhor dos Melhores Estudantes da UNIVERSIDADE AGOSTINHO NETO –Luanda.</li>
+                <li>2009-2010: Assistente do regente das cadeiras de Legislação Escolar, Modelos de Administração e Gestão Escolar, Ética, Deontologia Profissional e Técnicas de Comunicação, no ISCED de Luanda.</li>
+                <li>2008: Participação no XVIII Encontro da Associação das Universidades dos Países de Língua Portuguesa (AULP) – Brasil.</li>
+                <li>2008: Participação no XVIII Encontro da Associação das Universidades dos Países de Língua Portuguesa (AULP) – Brasil.</li>
+                <li>2007-2010: Membro da Comissão Ad-Hoc do Senado para os Assuntos Académicos da Reitoria da Universidade Agostinho Neto –Luanda.</li>
+                <li>2007-2010: Membro da Assembleia da Universidade Agostinho Neto –Luanda.</li>
+                <li>2007-2010: Membro do Conselho de Direcção da Universidade Agostinho Neto –Luanda.</li>
+                <li>2007-2010:Vice-Presidente da AEUAN –Associação de Estudantes da Universidade Agostinho Neto – Luanda.</li>
+                <li>2006-2007: Vice-Presidente da AE-ISCED-LUANDA – Associação de Estudantes do Instituto Superior de Ciências da Educação de Luanda da Universidade Agostinho Neto –Luanda.</li>
+                <li>2001: Participação no Seminário d Capacitação de Director “OPEN SOCIETY & MINISTÉRIO DA EDUCAÇÃO” – Luanda.</li>
+                <li>2000: Participação no Seminário de Capacitação de Director “OPEN SOCIETY & MINISTÉRIO DA EDUCAÇÃO” – Luanda.</li>
+            </ul>
+        </div>
+
+        <div class="profile-section">
+        <h2>Outras Referências</h2>
+        <ul>
+            <li>Língua - Portuguesa</li>
+            <li>Língua Espanhola</li>
+            <li>Língua Nacional Kimbundu</li>
+            <li>Noções básicas de Língua Francesa.</li>
+        </ul>
+    </div>
+    </div>
+    </section>
+
+        
+        
+    </main>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-login">
+            <button class="modal-close">&times;</button>
+            
+            <div class="login-container">
+                <h1>ÁREA RESTRITA</h1>
+                <p class="login-subtitle">Selecione sua categoria</p>
+                
+                <!-- Seleção de categoria -->
+                <div class="login-type-selection">
+                    <button class="type-btn active" data-type="estudante">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Estudante</span>
+                    </button>
+                    <button class="type-btn" data-type="coordenador">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Coordenador</span>
+                    </button>
+                </div>
+                
+                <!-- Formulário de login -->
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email ou ID do Estudante</label>
+                        <input type="text" id="email" name="email" placeholder="seu.email@ipikk.ao" required>
+                        <span id="email-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-input-group">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span id="senha-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-check">
+                            <input type="checkbox" id="lembrar">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+                
+                <!-- Mensagem de erro geral -->
+                <div id="login-error-message" class="general-error" style="display: none;"></div>
+                
+                <!-- Loading -->
+                <div id="login-loading" class="login-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Autenticando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-contact">
+                    <span><i class="fas fa-envelope"></i> *************</span>
+                    <span><i class="fas fa-phone"></i> +244 ***********</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IPIKK</h3>
+                    <p>Instituto Politécnico Industrial do Kilamba Kiaxi Nº 8056 "Nova Vida" - Formação técnica de excelência para o desenvolvimento de Angola.</p>
+                    <p><i class="fas fa-envelope"></i> ************</p>
+                    <p><i class="fas fa-phone"></i> +244 **********</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Oferta Formativa</h3>
+                    <ul>
+                        <li><a href="#">Construção Civil</a></li>
+                        <li><a href="#">Eletricidade Industrial</a></li>
+                        <li><a href="#">Mecânica Industrial</a></li>
+                        <li><a href="#">Informática</a></li>
+                        <li><a href="#">Tecnologias de Móveis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ligações Úteis</h3>
+                    <ul>
+                        <li><a href="#">Governo de Angola</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>IPIKK © 2025 - Todos Direitos Reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../script/responsividade.js"></script>
+    
+    <script src="../../script/script.js"></script>
+    
+
+    <script src="../../script/login.js"></script>
+    <script src="../../script/topo.js"></script>
+</body> 
+</html>

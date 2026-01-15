@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPIIK-NV</title>
+
+    <!-- Links que sustentam o index do site -->
+    <link rel="stylesheet" href="../estilos/style.css">
+    <link rel="shortcut icon" href="../ipikk.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <!-- Links para o sistema de login -->
+    <link rel="stylesheet" href="../estilos/login.css">
+    
+
+    <!-- Links para Sobre / capacidade e infraestrutura -->
+    <style>
+        header{
+            background-color: white;
+        }
+        header .nav-menu a{
+            color: black;
+        }
+        body{
+            background-image: none;
+        }
+
+        .sobre {
+            margin-top: 120px;
+            text-align: center;
+            /*background: linear-gradient(180deg, #7abdeb 0%, #1e3a8a     100%);*/
+            animation: fadeDown 1s ease forwards;
+            opacity: 0;
+            height: 400px;
+            background-image: url(../img/escola_ipikk.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            border-top: 5px solid #1e3a8a;
+        }
+
+
+
+        .sobre h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+        }
+
+        #teste{
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeUp {
+            0% {opacity: 0; transform: translateY(40px);}100% {opacity:1; transform: translateY(0);}
+        }
+        @keyframes fadeDown {
+            0% {opacity: 0; transform: translateY(-40px);}100% {opacity:1; transform: translateY(0);}
+        }
+
+        #noticias{
+            background-color: white;
+            border-radius: 20px;
+        }
+        .noticias-card{
+            height: 200px;
+        }
+        .noticias-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(350px, 1fr));
+            grid-template-rows: 530px;
+            gap: 30px;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --event-color: #f59e0b;
+            --bg: #f1f5f9;
+            --radius: 18px;
+        }
+
+        /* RESET E SCROLLBAR */
+        
+        html { scrollbar-width: none; -ms-overflow-style: none; }
+        html::-webkit-scrollbar { display: none; }
+
+        body { background-color: var(--bg); padding-bottom: 80px; transition: 0.3s; }
+        
+        /* Classe para travar o scroll quando modal abre */
+        .no-scroll { overflow: hidden !important; height: 100vh; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Estilo dos Títulos */
+        .section-header { 
+            display: flex; justify-content: space-between; align-items: center;  margin-top: 50px;
+            margin-bottom: 30px; border-left: 5px solid var(--primary); padding-left: 15px; 
+        }
+        .section-header h2 { color: var(--primary); font-size: 1.8rem; }
+
+        /* GRID */
+        .news-grid {
+            display: grid; gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            margin-bottom: 50px;
+        }
+
+        /* CARD */
+        .news-card {
+            background: white; border-radius: var(--radius); overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid transparent; 
+            display: flex; flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            cursor: pointer; position: relative;text-align: left;
+        }
+
+        .news-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 30px -10px rgba(59, 130, 246, 0.2);
+            border-color: var(--secondary); /* Borda azul solicitada */
+        }
+
+        .news-thumb { width: 100%; height: 210px; overflow: hidden; position: relative; }
+        .news-thumb img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+        .news-card:hover .news-thumb img { transform: scale(1.1); }
+
+        .badge {
+            position: absolute; top: 15px; left: 15px; z-index: 2;
+            color: white; padding: 6px 14px; border-radius: 8px;
+            font-size: 11px; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-noticia { background: var(--secondary); }
+        .badge-evento { background: var(--event-color); }
+
+        .news-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .news-meta { font-size: 12px; color: #64748b; margin-bottom: 10px; }
+        .news-title { color: var(--primary); font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 15px; flex-grow: 1; }
+
+        .btn-details {
+            display: flex; align-items: center; justify-content: center;
+            background: #f8fafc; color: var(--primary); padding: 12px;
+            border-radius: 12px; font-size: 13px; font-weight: bold; 
+            border: 1px solid #e2e8f0; transition: 0.3s;
+        }
+        .news-card:hover .btn-details { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* PAGINAÇÃO */
+        .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+        .page-btn {
+            width: 45px; height: 45px; border-radius: 12px; border: 1px solid #cbd5e1;
+            background: white; color: var(--primary); font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .page-btn:hover:not(.active) { background: var(--secondary); color: white; }
+
+        /* MODAL MODERNO */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.9); display: none;
+            backdrop-filter: blur(8px); padding: 20px;
+        }
+        .modal-content {
+            background: white; width: 100%; max-width: 800px; max-height: 80vh;
+            border-radius: 24px; overflow-y: auto; position: relative;
+            animation: modalIn 0.4s ease;
+            scrollbar-width: none;
+            position: relative;
+            margin-top: 100px;
+        }
+        .modal-content::-webkit-scrollbar { display: none; }
+        
+        @keyframes modalIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .modal-img { width: 100%; height: 350px; object-fit: cover; }
+        .modal-body { padding: 40px; }
+        .modal-body h1 { color: var(--primary); margin-bottom: 20px; font-size: 2rem; }
+        .modal-body p { color: #475569; line-height: 1.8; font-size: 1.1rem; margin-bottom: 20px; text-align: justify; }
+        
+        .close-modal {
+            position: absolute; top: 20px; right: 20px; background: white;
+            border: none; width: 40px; height: 40px; border-radius: 50%;
+            font-size: 20px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 10;
+        }
+
+
+        /*Rodapé para ultimas notícias*/
+        :root {
+            --primary: #1e3a8a;
+            --accent: #3b82f6;
+            --white: #ffffff;
+        }
+
+        /* Container do Rodapé */
+        .footer-ticker {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            z-index: 1000;
+            margin-bottom: 100px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Etiqueta fixa à esquerda */
+        .ticker-label {
+            background: var(--accent);
+            padding: 0 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 13px;
+            text-transform: uppercase;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Corte triangular na etiqueta */
+        .ticker-label::after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            border-left: 15px solid var(--accent);
+            border-top: 25px solid transparent;
+            border-bottom: 25px solid transparent;
+        }
+
+        /* Área onde as notícias passam */
+        .ticker-window {
+            flex-grow: 1;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Estilo da notícia individual */
+        .ticker-item {
+            position: absolute;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-left: 30px;
+            font-size: 16px;
+            /* Animação: Entra, para e sai */
+            animation: slide-and-stop 10s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        /* Definição da Animação: 
+           0% fora à direita, 
+           20%-80% parado no centro, 
+           100% fora à esquerda */
+        @keyframes slide-and-stop {
+            0% { transform: translateX(100%); opacity: 0; }
+            10% { opacity: 1; }
+            20% { transform: translateX(0); opacity: 1; }
+            80% { transform: translateX(0); opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateX(-100%); opacity: 0; }
+        }
+
+
+    /*Responsividade do tablete*/
+
+ @media (max-width: 992px) {
+
+    /* Notícias */
+    .noticias-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+        @media (max-width: 576px) {
+
+
+        /* Notícias */
+        .noticias-container {
+            grid-template-columns: 1fr;
+        }
+
+        .noticia-img {
+            height: 180px;
+        }
+
+    }
+    @media (max-width: 1024px) {
+    .sobre{
+        margin-top: 105px;
+        height: 200px;
+    }
+    .sobre h1{
+        font-size: 30px;
+    }
+}
+
+    </style>
+    
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../ipikk.png" alt="">
+        </div>
+        <div class="mobile-menu">☰</div>
+        <div class="nav">
+            <ul class="nav-menu" type="none">
+                 <a href="../index.html">
+                     <li onclick="scrollToSection('../inicio')"> <a href="../index.html" class="has-underline">Início</a></li>
+                 </a>
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" onclick="scrollToSection('cursos-tecnicos')">Oferta Formativa</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="#">Construção Civil</a>
+        
+                            <ul class="submenu2" class="cc">
+                                <li><a href="../cursos/construcao_civil.html">Técnicas De Obras De Construção Civil</a></li>
+                                <li><a href="../cursos/desenhador_projetista.html">Desenhador Projectista</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Eletricidade</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="../cursos/electricidade.html">Energia E Instalações elétricas</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Mecânica</a>
+        
+                            <ul class="submenu2" class="fc">
+                                <li><a href="../cursos/frio_climatizacao.html">Frio E Climatização</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Informática</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="../cursos/gsi.html">Gestão De Sistemas Informáticos</a></li>
+                                <li><a href="../cursos/informatica.html">Técnico De Informática</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="#">Tecnologias de Móveis</a>
+        
+                            <ul class="submenu2" class="tm">
+                                <li><a href="../cursos/tecnico_moveis.html">Técnico Em Tecnologia De Móveis</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" class="nav-link" >Sobre</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="sobre/sobre.html" class="nav-link">Quem Somos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Institucional</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="sobre/director.html">Perfil do director</a></li>
+                                <li><a href="sobre/orgaos.html">Orgãos Directivos</a></li>
+                                <li><a href="sobre/ex-director.html">Ex-Director</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="sobre/normativos.html">Normativos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Alumni</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="sobre/percurso.html">Percurso</a></li>
+                                <li><a href="sobre/galeria_alumni.html">Galeria de Alumni</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="sobre/escolas_filiadas.html">Escolas Filiadas</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                    <li onclick="scrollToSection('noticias')"><a href="noticia.html" class="has-underline">Notícias</a></li>
+                <li ><a href="galeria.html" class="has-underline"  class="nav-link">Galerias</a></li>
+                <li ><a href="bibloteca.html" class="has-underline"  class="nav-link">Biblioteca</a></li>
+                    <li onclick="scrollToSection('contato')" ><a href="../index.html#contato" class="has-underline">Contactos</a></li>
+                
+            </ul>
+            <div class="bot"><a href="#" class="area-restrita" id="open-login">ÁREA RESTRITA</a></div>
+        </div>
+    </header>
+
+    <!-- Botão que leva ao topo -->
+    <div id="topo"><i>&#9650;</i></div>
+
+    <main>
+        
+            <div class="sobre">
+                <div id="teste"><h1>Notícias e Eventos</h1></div>
+            </div>
+
+        
+        <div class="container" style="margin-bottom: 100px;">
+    
+            <div class="section-header">
+                <h2>Notícias e Eventos em Destaques</h2>
+            </div>
+
+                <!-- Notícias -->
+            <section class="noticias" id="noticias">
+            <div class="container">
+                <div class="noticias-container">
+                    <div class="noticia-card">
+                        <div class="noticia-img">
+                            <img src="../img/Nova pasta/spufeFFMhAJcYCTewtlBZhIQHZGUghmk9beuwBAN.jpg" alt="Notícia 1">
+                        </div>
+                        <div class="noticia-content">
+                            <div class="noticia-date"><i class="far fa-calendar-alt"></i> 5 de Setembro, 2025</div>
+                            <h3>Inscrições Abertas</h3>
+                            <p>Estão abertas as inscrições para os cursos técnicos do segundo semestre. Não perca esta oportunidade de se qualificar com os melhores!</p>
+                            <a href="destaque/destaque1.html" class="btnoticia">Ler Mais</a>
+                        </div>
+                    </div>
+                    <div class="noticia-card">
+                        <div class="noticia-img">
+                            <img src="../img/7xoQ80isIvV6TfK3vHyLghbTb8OdcHY7ocLtwket.jpg" alt="Notícia 2">
+                        </div>
+                        <div class="noticia-content">
+                            <div class="noticia-date"><i class="far fa-calendar-alt"></i> 10 de Junho, 2026</div>
+                            <h3>Entrega de Certificados</h3>
+                            <p>Participe da nossa actividade de entrega e ortaga de certificados para os alunos que concluiram as suas formações nos cursos específicos.</p>
+                            <a href="destaque/destaque2.html" class="btnoticia">Ler Mais</a>
+                        </div>
+                    </div>
+                    <div class="noticia-card">
+                        <div class="noticia-img">
+                            <img src="../img/Nova pasta/8JooH8iAgGfY8UEOw4QUn7fB5IvcDCXEJuYdENco.jpg" alt="Notícia 3">
+                        </div>
+                        <div class="noticia-content">
+                            <div class="noticia-date"><i class="far fa-calendar-alt"></i> 5 de Outubro, 2025</div>
+                            <h3>Projeto Social Comunitário</h3>
+                            <p>Nossos alunos participam de projeto social para melhorar a infraestrutura da comunidade local. Educação que transforma realidades e futuros.</p>
+                            <a href="destaque/destaque3.html"class="btnoticia">Ler Mais</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </section>
+            
+            <div class="news-grid" id="featuredGrid"></div>
+
+            <div class="footer-ticker">
+                <div class="ticker-label">Últimas Notícias</div>
+                
+                <div class="ticker-window" id="tickerWindow">
+                    </div>
+                </div>
+        
+            <script>
+                const newsList = [
+                    "Visita da Huawei confirmada para o próximo semestre no campus IPIKK.",
+                    "Inscrições abertas para os cursos de Informática e Tecnologia de Móveis.",
+                    "Workshop de Robótica: Participe e ganhe certificação internacional.",
+                    "Novo laboratório de Informática Renováveis será inaugurado em Janeiro.",
+                    "IPIKK vence as olimpíadas regionais de matemática e física."
+                ];
+        
+                let currentNews = 0;
+                const windowEl = document.getElementById('tickerWindow');
+        
+                function updateTicker() {
+                    // Limpa o conteúdo e insere a nova notícia com a animação reiniciada
+                    windowEl.innerHTML = `<div class="ticker-item">${newsList[currentNews]}</div>`;
+                    
+                    // Prepara o próximo índice
+                    currentNews = (currentNews + 1) % newsList.length;
+                }
+        
+                // Inicia a primeira notícia
+                updateTicker();
+        
+                // Troca a notícia a cada 6 segundos (tempo igual à animação do CSS)
+                setInterval(updateTicker, 10000);
+            </script>
+        
+            
+        <div class="container">
+            <div class="section-header">
+                <h2>Todas as Publicações</h2>
+            </div>
+            <div class="news-grid" id="mainGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+    
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-content">
+                <button class="close-modal" onclick="closeNews()">&times;</button>
+                <div id="modalData"></div>
+            </div>
+        </div>
+    
+    <script>
+        // LISTA DE NOTÍCIAS COM 3 PARÁGRAFOS CADA
+        const allPosts = [
+            { 
+                id: 1, type: 'noticia', date: '24 Dez, 2025', title: 'IPIKK foi confirmada no campus IPIL', 
+                img: '../img/1.png',
+                p1: "O IPIKK celebrou hoje um marco histórico com a confirmação da parceria oficial com a gigante tecnológica Huawei. Este acordo visa transformar o campus num polo de excelência para a certificação técnica em redes e 5G em Luanda.",
+                p2: "Além da infraestrutura física, a parceria inclui a doação de 50 servidores de última geração e um programa de intercâmbio para os professores. O laboratório central será totalmente remodelado para atender aos padrões internacionais.",
+                p3: "Os cursos de certificação começarão a ser lecionados já no próximo semestre letivo, permitindo que os nossos finalistas saiam para o mercado de trabalho com competências validadas globalmente."
+            },
+            { 
+                id: 2, type: 'evento', date: '28 Dez 2025', title: 'Novidades em Mecanica Industrial', 
+                img: 'https://picsum.photos/800/500?random=2',
+                p1: "A coordenação de Mecânica convida todos os estudantes para o grande Workshop Anual de Robótica. O evento focará na programação de braços robóticos industriais aplicados à logística.",
+                p2: "Contaremos com a presença de engenheiros da Zona Económica Especial (ZEE) para demonstrar como a automação está a mudar o cenário industrial angolano. Haverá competições práticas com prémios para os melhores códigos.",
+                p3: "As inscrições devem ser feitas presencialmente na sala 4 até ao final desta semana. Não perca a chance de aprender sobre o futuro da indústria diretamente com quem já está no terreno."
+            },
+            { 
+                id: 3, type: 'noticia', date: '15 Jan 2026', title: 'Laboratório de Informática equipados', 
+                img: 'https://picsum.photos/800/500?random=3',
+                p1: "O departamento de TI anunciou a conclusão da montagem do novo laboratório de desenvolvimento de software. Todas as máquinas foram atualizadas para processadores de última geração e ecrãs de alta definição.",
+                p2: "Este investimento permitirá que as aulas de inteligência artificial e computação gráfica decorram sem limitações técnicas. O laboratório também estará aberto em regime livre para projetos de fim de curso.",
+                p3: "A direção reforça o compromisso de manter o IPIL na vanguarda do ensino tecnológico, garantindo que cada aluno tenha acesso às ferramentas necessárias para criar as suas próprias inovações."
+            },
+            { 
+                id: 4, type: 'noticia', date: '15 Jan 2026', title: 'Brevemente Curso de Maquinas e Motores', 
+                img: 'https://picsum.photos/800/500?random=3',
+                p1: "Samuel Lundoloki anunciou a conclusão da montagem do novo laboratório de desenvolvimento de software. Todas as máquinas foram atualizadas para processadores de última geração e ecrãs de alta definição.",
+                p2: "Este investimento permitirá que as aulas de inteligência artificial e computação gráfica decorram sem limitações técnicas. O laboratório também estará aberto em regime livre para projetos de fim de curso.",
+                p3: "A direção reforça o compromisso de manter o IPIL na vanguarda do ensino tecnológico, garantindo que cada aluno tenha acesso às ferramentas necessárias para criar as suas próprias inovações."
+            },
+            { 
+                id: 5, type: 'noticia', date: '15 Jan 2026', title: 'O IPIKK sobe no Ranking Educacional', 
+                img: 'https://picsum.photos/800/500?random=3',
+                p1: "David anunciou a conclusão da montagem do novo laboratório de desenvolvimento de software. Todas as máquinas foram atualizadas para processadores de última geração e ecrãs de alta definição.",
+                p2: "Este investimento permitirá que as aulas de inteligência artificial e computação gráfica decorram sem limitações técnicas. O laboratório também estará aberto em regime livre para projetos de fim de curso.",
+                p3: "A direção reforça o compromisso de manter o IPIL na vanguarda do ensino tecnológico, garantindo que cada aluno tenha acesso às ferramentas necessárias para criar as suas próprias inovações."
+            },
+            { 
+                id: 6, type: 'noticia', date: '15 Jan 2026', title: 'Entradas de Novos Professores PHD', 
+                img: 'https://picsum.photos/800/500?random=3',
+                p1: "Lundoloki TI anunciou a conclusão da montagem do novo laboratório de desenvolvimento de software. Todas as máquinas foram atualizadas para processadores de última geração e ecrãs de alta definição.",
+                p2: "Este investimento permitirá que as aulas de inteligência artificial e computação gráfica decorram sem limitações técnicas. O laboratório também estará aberto em regime livre para projetos de fim de curso.",
+                p3: "A direção reforça o compromisso de manter o IPIL na vanguarda do ensino tecnológico, garantindo que cada aluno tenha acesso às ferramentas necessárias para criar as suas próprias inovações."
+            },
+            { 
+                id: 7, type: 'noticia', date: '15 Jan 2026', title: 'Mais de 500 vagas disponíveis para o ano 2026/2027', 
+                img: 'https://picsum.photos/800/500?random=3',
+                p1: "Visi TI anunciou a conclusão da montagem do novo laboratório de desenvolvimento de software. Todas as máquinas foram atualizadas para processadores de última geração e ecrãs de alta definição.",
+                p2: "Este investimento permitirá que as aulas de inteligência artificial e computação gráfica decorram sem limitações técnicas. O laboratório também estará aberto em regime livre para projetos de fim de curso.",
+                p3: "A direção reforça o compromisso de manter o IPIL na vanguarda do ensino tecnológico, garantindo que cada aluno tenha acesso às ferramentas necessárias para criar as suas próprias inovações."
+            },
+            { 
+                id: 8, type: 'noticia', date: '15 Jan 2026', title: 'Feira de Ciencias Nacional no IPIKK', 
+                img: 'https://picsum.photos/800/500?random=3',
+                p1: "António TI anunciou a conclusão da montagem do novo laboratório de desenvolvimento de software. Todas as máquinas foram atualizadas para processadores de última geração e ecrãs de alta definição.",
+                p2: "Este investimento permitirá que as aulas de inteligência artificial e computação gráfica decorram sem limitações técnicas. O laboratório também estará aberto em regime livre para projetos de fim de curso.",
+                p3: "A direção reforça o compromisso de manter o IPIL na vanguarda do ensino tecnológico, garantindo que cada aluno tenha acesso às ferramentas necessárias para criar as suas próprias inovações."
+            },
+            { 
+                id: 9, type: 'noticia', date: '15 Jan 2026', title: 'Visita do Presidente da República no IPIKK', 
+                img: 'https://picsum.photos/800/500?random=3',
+                p1: "Sami TI anunciou a conclusão da montagem do novo laboratório de desenvolvimento de software. Todas as máquinas foram atualizadas para processadores de última geração e ecrãs de alta definição.",
+                p2: "Este investimento permitirá que as aulas de inteligência artificial e computação gráfica decorram sem limitações técnicas. O laboratório também estará aberto em regime livre para projetos de fim de curso.",
+                p3: "A direção reforça o compromisso de manter o IPIL na vanguarda do ensino tecnológico, garantindo que cada aluno tenha acesso às ferramentas necessárias para criar as suas próprias inovações."
+            }
+            
+        ];
+        // Carregar notícias da API / JSON do servidor
+        async function carregarNoticiasDoServidor() {
+            try {
+                const resp = await fetch('http://localhost:3001/api/noticias');
+                if (resp.ok) {
+                    const noticias = await resp.json();
+                    // Inserir notícias do servidor no início (aparecem primeiro)
+                    noticias.forEach(n => {
+                        const post = {
+                            id: n.id || Date.now(),
+                            type: n.type || 'noticia',
+                            date: n.date || new Date().toLocaleDateString('pt-BR'),
+                            title: n.title || '',
+                            img: n.img || '',
+                            p1: n.p1 || '',
+                            p2: n.p2 || '',
+                            p3: n.p3 || '',
+                            subtype: n.subtype || 'simples',
+                            author: n.author || ''
+                        };
+                        allPosts.unshift(post);
+                    });
+                    return;
+                }
+            } catch (err) {
+                console.warn('Servidor não disponível, usando localStorage');
+            }
+
+            // Fallback: localStorage
+            try {
+                const raw = localStorage.getItem('noticias_site');
+                if (raw) {
+                    const saved = JSON.parse(raw);
+                    saved.forEach(n => {
+                        const post = {
+                            id: n.id || Date.now(),
+                            type: n.type || 'noticia',
+                            date: n.date || new Date().toLocaleDateString('pt-BR'),
+                            title: n.title || '',
+                            img: n.img || '',
+                            p1: n.p1 || '',
+                            p2: n.p2 || '',
+                            p3: n.p3 || '',
+                            subtype: n.subtype || 'simples',
+                            author: n.author || ''
+                        };
+                        allPosts.unshift(post);
+                    });
+                }
+            } catch (err) {
+                console.warn('Erro ao carregar noticias do localStorage:', err);
+            }
+        }
+
+        const postsPerPage = 6;
+        let currentPage = 1;
+    
+        async function render() {
+            try {
+                const start = (currentPage - 1) * postsPerPage;
+                const mainPosts = allPosts.slice(start, start + postsPerPage);
+                document.getElementById('mainGrid').innerHTML = mainPosts.map(post => `
+                    <article class="news-card" onclick="openNews('${post.id}')">
+                        <div class="news-thumb">
+                            <span class="badge ${post.type === 'noticia' ? 'badge-noticia' : 'badge-evento'}">${post.type}</span>
+                            <img src="${post.img || ''}" alt="img">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">📅 ${post.date}</div>
+                            <h3 class="news-title">${post.title}</h3>
+                            <div class="btn-details">Ver Notícia</div>
+                        </div>
+                    </article>
+                `).join('');
+
+                const totalPages = Math.ceil(allPosts.length / postsPerPage);
+                let btns = '';
+                for(let i=1; i<=totalPages; i++) {
+                    btns += `<button class="page-btn ${i===currentPage?'active':''}" onclick="changePage(${i}, event)">${i}</button>`;
+                }
+                document.getElementById('pagination').innerHTML = btns;
+            } catch (err) {
+                console.error('Erro ao renderizar publicações:', err);
+                document.getElementById('mainGrid').innerHTML = '<p style="padding:20px;color:#64748b;">Não foi possível carregar as publicações.</p>';
+                document.getElementById('pagination').innerHTML = '';
+            }
+        }
+    
+        function changePage(p, e) {
+            e.stopPropagation();
+            currentPage = p;
+            render();
+            window.scrollTo({ top: 1300, behavior: 'smooth' });
+        }
+    
+        // LÓGICA DO MODAL
+        function openNews(id) {
+            try {
+                const post = allPosts.find(p => String(p.id) === String(id));
+                const modalData = document.getElementById('modalData');
+                if (!post) {
+                    modalData.innerHTML = '<div class="modal-body"><p>Publicação não encontrada.</p></div>';
+                    document.getElementById('modalOverlay').style.display = 'flex';
+                    document.body.classList.add('no-scroll');
+                    return;
+                }
+
+                modalData.innerHTML = `
+                    <img src="${post.img || ''}" class="modal-img">
+                    <div class="modal-body">
+                        <span class="badge ${post.type === 'noticia' ? 'badge-noticia' : 'badge-evento'}" style="position:static">${post.type}</span>
+                        <p style="margin-top:10px; font-size:12px">Publicado em ${post.date}${post.author?(' • '+post.author):''}</p>
+                        <h1>${post.title}</h1>
+                        <p>${post.p1 || ''}</p>
+                        <p>${post.p2 || ''}</p>
+                        <p>${post.p3 || ''}</p>
+                    </div>
+                `;
+
+                document.getElementById('modalOverlay').style.display = 'flex';
+                document.body.classList.add('no-scroll');
+            } catch (err) {
+                console.error('Erro ao abrir publicação:', err);
+                const modalData = document.getElementById('modalData');
+                modalData.innerHTML = '<div class="modal-body"><p>Erro ao exibir a publicação.</p></div>';
+                document.getElementById('modalOverlay').style.display = 'flex';
+                document.body.classList.add('no-scroll');
+            }
+        }
+    
+        function closeNews() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.body.classList.remove('no-scroll');
+        }
+    
+        // Fechar ao clicar fora do conteúdo
+        document.getElementById('modalOverlay').onclick = (e) => {
+            if(e.target === document.getElementById('modalOverlay')) closeNews();
+        };
+    
+        window.onload = async () => {
+            await carregarNoticiasDoServidor();
+            render();
+        };
+    </script>
+                        
+        
+    </main>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-login">
+            <button class="modal-close">&times;</button>
+            
+            <div class="login-container">
+                <h1>ÁREA RESTRITA</h1>
+                <p class="login-subtitle">Selecione sua categoria</p>
+                
+                <!-- Seleção de categoria -->
+                <div class="login-type-selection">
+                    <button class="type-btn active" data-type="estudante">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Estudante</span>
+                    </button>
+                    <button class="type-btn" data-type="coordenador">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Coordenador</span>
+                    </button>
+                </div>
+                
+                <!-- Formulário de login -->
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email ou ID do Estudante</label>
+                        <input type="text" id="email" name="email" placeholder="seu.email@ipikk.ao" required>
+                        <span id="email-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-input-group">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span id="senha-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-check">
+                            <input type="checkbox" id="lembrar">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+                
+                <!-- Mensagem de erro geral -->
+                <div id="login-error-message" class="general-error" style="display: none;"></div>
+                
+                <!-- Loading -->
+                <div id="login-loading" class="login-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Autenticando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-contact">
+                    <span><i class="fas fa-envelope"></i> *************</span>
+                    <span><i class="fas fa-phone"></i> +244 ***********</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IPIKK</h3>
+                    <p>Instituto Politécnico Industrial do Kilamba Kiaxi Nº 8056 "Nova Vida" - Formação técnica de excelência para o desenvolvimento de Angola.</p>
+                    <p><i class="fas fa-envelope"></i> ************</p>
+                    <p><i class="fas fa-phone"></i> +244 **********</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Oferta Formativa</h3>
+                    <ul>
+                        <li><a href="#">Construção Civil</a></li>
+                        <li><a href="#">Eletricidade Industrial</a></li>
+                        <li><a href="#">Mecânica Industrial</a></li>
+                        <li><a href="#">Informática</a></li>
+                        <li><a href="#">Tecnologias de Móveis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ligações Úteis</h3>
+                    <ul>
+                        <li><a href="#">Governo de Angola</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>IPIKK © 2025 - Todos Direitos Reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../script/responsividade.js"></script>
+    <script src="../script/script.js"></script>
+    
+
+    <script src="../script/login.js"></script>
+    <script src="../script/topo.js"></script>
+</body>
+</html>

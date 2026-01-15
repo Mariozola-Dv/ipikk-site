@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DP</title>
+<link rel="shortcut icon" href="../icones/Dt.ico" type="image/x-icon">
+
+<style>
+:root{
+  --accent:rgb(222,222,91);
+  --txt:#fff;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  height:100%;
+  font-family:Inter,Arial;
+  color:var(--txt);
+  overflow-x:hidden;
+}
+
+body{
+  background:url("../img/Desenhador\ projectista.jpg") center/cover no-repeat;
+  position:relative;
+}
+
+/* overlay escuro */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:-1;
+}
+
+/* CANVAS */
+#particles{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  left:0; right:0; top:0;
+  height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  background:#5a59596d;
+  backdrop-filter:blur(6px);
+  z-index:10;
+}
+
+header h1{
+  font-size:22px;
+}
+
+nav{
+  display:flex;
+  gap:14px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* MENU MOBILE */
+.mobile-menu{
+  display:none;
+  font-size:30px;
+  cursor:pointer;
+  user-select:none;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding-top:90px;
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-size:50px;
+  font-weight:800;
+}
+
+#typing::after {
+  content: "|";
+  margin-left: 3px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.sub-hero{
+  margin-top:12px;
+  opacity:.9;
+}
+
+main{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:40px;
+}
+
+/* SECTIONS */
+.section{
+  max-width:1000px;
+  border-radius:12px;
+  background:rgba(210,210,137,.6);
+  display:none;
+  z-index:2;
+  position:relative;
+  padding:25px 50px;
+}
+
+.section.active{
+  display:block;
+}
+
+.section p{
+  text-align:justify;
+}
+
+.titulo{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:16px;
+}
+
+.lista{
+  margin-left:20px;
+  line-height:1.7;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  opacity:.7;
+}
+
+/* ===================== */
+/* RESPONSIVIDADE */
+/* ===================== */
+
+@media (max-width:768px){
+
+  header{
+    height:80px;
+  }
+
+  nav{
+    position:fixed;
+    top:80px;
+    right:-100%;
+    width:220px;
+    height:calc(100vh - 80px);
+    background:#4f4f4fef;
+    flex-direction:column;
+    padding:20px;
+    transition:.3s;
+  }
+
+  nav.active{
+    right:0;
+  }
+
+  nav a{
+    padding:10px;
+    border-bottom:1px solid rgba(255,255,255,.2);
+  }
+
+  .mobile-menu{
+    display:block;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .sub-hero{
+    font-size:15px;
+    padding:0 10px;
+  }
+
+  .section{
+    width:90%;
+    padding:20px;
+  }
+
+  .titulo{
+    font-size:24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="mobile-menu" id="menuBtn">☰</div>
+  <div style="font-size:22px;font-weight:700;">Desenhador Projectista</div>
+  <nav id="nav">
+    <a href="../index.html">Início</a>
+    <a data-target="sobre" href="#sobre">Sobre</a>
+    <a data-target="disciplinas" href="#disciplinas">Disciplinas</a>
+    <a data-target="atuacao" href="#atuacao">Atuação</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <h1><span id="typing"></span></h1>
+    <p class="sub-hero">Formação completa em Desenho, gestão e projetos estruturais.</p>
+  </div>
+</section>
+
+<section id="sobre" class="section active">
+<h2 class="titulo">Sobre o Curso</h2>
+<p>No ano lectivo de 2019, criou-se o curso de Desenhador Projectista da área de Construção Civil, a luz do Decreto Executivo nº 1/19, de 31 de Maio, em virtude da escassez e da demanda da população alvo que circundam a Instituição.</p>
+<p>
+Deste modo, o técnico formado nesta área estará apto a: desenhar os elementos de projectos de edifícios, estradas, vias férreas, pontes, barragens, portos e aeroportos, redes de abastecimento de água, electricidade, gás e evacuação de esgotos e águas pluviais, os pormenores de tapumes e tantas outras infra-estruturas de obras públicas e serviços, nomeadamente: fazer o levantamento do existente e do executado em obra, com posterior representação gráfica, o acompanhamento e controlo de qualidade, caderno de encargo, cronogramas, estimativas orçamentais e outros textos necessários a boa compreensão das obras programadas ou em curso.</p>
+</section>
+
+<section id="disciplinas" class="section">
+<h2 class="titulo">Disciplinas</h2>
+<ul class="lista">
+<li>Desenho Técnico</li>
+<li>Fundações e Estruturas</li>
+<li>Medições e Orçamentos</li>
+<li>CAD</li>
+</ul>
+</section>
+
+<section id="atuacao" class="section">
+<h2 class="titulo">Mercado de Trabalho</h2>
+<ul class="lista">
+<li>Construtoras</li>
+<li>Gabinetes de projeto</li>
+<li>Obras públicas</li>
+</ul>
+</section>
+<footer>© 2025 - DP (Desenhador Projetista)</footer>
+</main>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+/* MENU MOBILE */
+const menuBtn=document.getElementById("menuBtn");
+const nav=document.getElementById("nav");
+
+menuBtn.onclick=()=>nav.classList.toggle("active");
+
+/* NAVEGAÇÃO */
+document.querySelectorAll("nav a").forEach(a=>{
+  a.onclick=e=>{
+    if(a.getAttribute("href")==="../index.html") return;
+    e.preventDefault();
+    const t=a.dataset.target;
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    document.getElementById(t).classList.add("active");
+    nav.classList.remove("active");
+    document.getElementById(t).scrollIntoView({behavior:"smooth"});
+  }
+});
+
+/* TYPING */
+const text = "Desenhador Projectista";
+const el = document.getElementById("typing");
+
+let i = 0;
+let del = false;
+
+const startDelay = 2000;     // delay inicial
+const endDelay = 1500;       // pausa no fim do texto
+const restartDelay = 1500;  // pausa antes de reescrever
+
+function type() {
+  el.textContent = text.slice(0, i);
+
+  if (!del && i < text.length) {
+    // escrevendo
+    i++;
+    setTimeout(type, 110);
+    return;
+  }
+
+  if (!del && i === text.length) {
+    // terminou de escrever → pausa
+    setTimeout(() => del = true, endDelay);
+    setTimeout(type, endDelay);
+    return;
+  }
+
+  if (del && i > 0) {
+    // apagando
+    i--;
+    setTimeout(type, 60);
+    return;
+  }
+
+  if (del && i === 0) {
+    // terminou de apagar → pausa → volta a escrever
+    del = false;
+    setTimeout(type, restartDelay);
+    return;
+  }
+}
+
+// inicia após delay inicial
+setTimeout(type, startDelay);
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+const particles=[];
+for(let i=0;i<80;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    vx:(Math.random()-.5)*2,
+    vy:(Math.random()-.5)*2,
+    r:2
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;
+    p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="yellow";
+    ctx.fill();
+
+    for(let j=i+1;j<particles.length;j++){
+      const p2=particles[j];
+      const d=Math.hypot(p.x-p2.x,p.y-p2.y);
+      if(d<120){
+        ctx.strokeStyle="rgba(255,255,255,.2)";
+        ctx.beginPath();
+        ctx.moveTo(p.x,p.y);
+        ctx.lineTo(p2.x,p2.y);
+        ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+});
+</script>
+
+</body>
+</html>

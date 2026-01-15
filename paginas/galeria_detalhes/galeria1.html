@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPIIK-NV</title>
+
+    <!-- Links que sustentam o index do site -->
+    <link rel="stylesheet" href="../../estilos/style.css">
+    <link rel="shortcut icon" href="../../ipikk.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <!-- Links para o sistema de login -->
+    <link rel="stylesheet" href="../../estilos/login.css">
+    
+
+    <!-- Links para Sobre / capacidade e infraestrutura -->
+    <style>
+        header{
+            background-color: white;
+        }
+        header .nav-menu a{
+            color: black;
+        }
+        body{
+            background-image: none;
+        }
+:root{
+    --primary:#2563eb;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --radius:16px;
+    --shadow:0 6px 18px rgba(0,0,0,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--bg);color:var(--text);}
+
+/* ===== CONTAINER ===== */
+.gallery-page{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px;
+}
+.gallery-title{font-size:2rem;font-weight:600;margin-bottom:12px;border-left:7px solid var(--primary);padding-left:18px;}
+.gallery-subtitle{color:var(--muted);max-width:700px;margin-bottom:45px;}
+
+/* ===== GRID ===== */
+.gallery-grid{
+    display:grid;
+    position: relative;
+    z-index: 4000;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+.gallery-item{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s;cursor:pointer;}
+.gallery-item img{width:100%;height:200px;object-fit:cover;transition:.35s ease;}
+.gallery-item:hover img{transform:scale(1.05);}
+.gallery-caption{padding:14px 16px;font-size:.9rem;color:#374151;text-align:center;}
+
+/* ===== LIGHTBOX ===== */
+#lightbox{
+    position:fixed;
+    top:100px; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:10000000; /* Fica acima de tudo, inclusive menu */
+    flex-direction:column;
+}
+#lightbox img{
+    max-width:90%;
+    max-height:68%;
+    border-radius:12px;
+}
+#lightbox .caption{
+    color:#fff;
+    margin-top:15px;
+    font-size:1rem;
+}
+#lightbox .close, #lightbox .prev, #lightbox .next{
+    position:absolute;
+    color:#fff;
+    font-size:2rem;
+    background:rgba(0,0,0,0.5);
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:6px;
+    transition:.3s;
+}
+#lightbox .close:hover,#lightbox .prev:hover,#lightbox .next:hover{opacity:0.8;}
+#lightbox .close{top:20px; right:30px;}
+#lightbox .prev{top:50%; left:20px; transform:translateY(-50%);}
+#lightbox .next{top:50%; right:20px; transform:translateY(-50%);}
+
+/* RESPONSIVO */
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.gallery-grid{grid-template-columns:1fr;}}
+    #sobre{
+            background-color: white;
+            margin-top: 120px;
+            margin-bottom: 50px;
+        }
+
+        .sobre {
+            margin-top: 120px;
+            text-align: center;
+            /*background: linear-gradient(180deg, #7abdeb 0%, #1e3a8a     100%);*/
+            animation: fadeDown 1s ease forwards;
+            opacity: 0;
+            height: 400px;
+            background-image: url(../../img/escola_ipikk.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            border-top: 5px solid #1e3a8a;
+        }
+
+        .sobre h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+        }
+
+        #teste{
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeDown {
+            0% {opacity: 0; transform: translateY(-40px);}100% {opacity:1; transform: translateY(0);}
+        }
+        
+        @media (max-width: 1024px) {
+    .sobre{
+        margin-top: 105px;
+        height: 200px;
+    }
+    .sobre h1{
+        font-size: 30px;
+    }
+}
+    </style>
+    
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../../ipikk.png" alt="">
+        </div>
+        <div class="mobile-menu">☰</div>
+        <div class="nav">
+            <ul class="nav-menu" type="none">
+                 <a href="../../index.html">
+                     <li onclick="scrollToSection('../inicio')" > <a href="../../index.html" class="has-underline">Início</a></li>
+                 </a>
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" onclick="scrollToSection('cursos-tecnicos')">Oferta Formativa</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="#">Construção Civil</a>
+        
+                            <ul class="submenu2" class="cc">
+                                <li><a href="../../cursos/construcao_civil.html">Técnicas De Obras De Construção Civil</a></li>
+                                <li><a href="../../cursos/desenhador_projetista.html">Desenhador Projectista</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Eletricidade</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="../../cursos/electricidade.html">Energia E Instalações elétricas</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Mecânica</a>
+        
+                            <ul class="submenu2" class="fc">
+                                <li><a href="../../cursos/frio_climatizacao.html">Frio E Climatização</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Informática</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="../../cursos/gsi.html">Gestão De Sistemas Informáticos</a></li>
+                                <li><a href="../../cursos/informatica.html">Técnico De Informática</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="#">Tecnologias de Móveis</a>
+        
+                            <ul class="submenu2" class="tm">
+                                <li><a href="../../cursos/tecnico_moveis.html">Técnico Em Tecnologia De Móveis</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" class="nav-link" >Sobre</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="sobre.html" class="nav-link">Quem Somos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Institucional</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="director.html">Perfil do director</a></li>
+                                <li><a href="orgaos.html">Orgãos Directivos</a></li>
+                                <li><a href="ex-director.html">Ex-Director</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="normativos.html">Normativos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Alumni</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="percurso.html">Percurso</a></li>
+                                <li><a href="galeria_alumni.html">Galeria de Alumni</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="escolas_filiadas.html">Escolas Filiadas</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                    <li onclick="scrollToSection('noticias')" ><a href="../noticia.html" class="has-underline">Notícias</a></li>
+                <li ><a href="../galeria.html" class="has-underline"  class="nav-link">Galerias</a></li>
+                <li ><a href="../bibloteca.html" class="has-underline"  class="nav-link">Biblioteca</a></li>
+                    <li onclick="scrollToSection('contato')" ><a href="../../index.html#contato" class="has-underline">Contactos</a></li>
+            </ul>
+            <div class="bot"><a href="#" class="area-restrita" id="open-login">ÁREA RESTRITA</a></div>
+        </div>
+    </header>
+
+    <!-- Botão que leva ao topo -->
+    <div id="topo"><i>&#9650;</i></div>
+
+    <main>
+        <div class="sobre">
+            <div id="teste"><h1>Galeria Fotos Gerais</h1></div>
+        </div>
+ <section class="gallery-page">
+
+<h1 class="gallery-title">Galeria Detalhes</h1>
+<p class="gallery-subtitle">Veja todas as fotos relacionadas a esta categoria da escola.</p>
+
+
+<div class="gallery-grid">
+
+    <div class="gallery-item"><img src="../../img/7xoQ80isIvV6TfK3vHyLghbTb8OdcHY7ocLtwket.jpg" alt="Foto 1"><div class="gallery-caption">Foto 1</div></div>
+    <div class="gallery-item"><img src="../../img/c4IeZoHWtagcpmDcuIZWq4VQtHTQnNRtHWSG8CF1.jpg" alt="Foto 2"><div class="gallery-caption">Foto 2</div></div>
+    <div class="gallery-item"><img src="../../img/spufeFFMhAJcYCTewtlBZhIQHZGUghmk9beuwBAN.jpg" alt="Foto 3"><div class="gallery-caption">Foto 3</div></div>
+    <div class="gallery-item"><img src="../../img/WhatsApp Image 2025-11-23 at 11.21.00 AM.jpeg" alt="Foto 4"><div class="gallery-caption">Foto 4</div></div>
+    <div class="gallery-item"><img src="../../img/WhatsApp Image 2025-11-23 at 11.20.58 AM.jpeg" alt="Foto 5"><div class="gallery-caption">Foto 5</div></div>
+    <div class="gallery-item"><img src="../../img/Principal.png" alt="Foto 6"><div class="gallery-caption">Foto 6</div></div>
+
+</div>
+
+</section>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lightbox">
+    <button class="close">&times;</button>
+    <button class="prev">&#10094;</button>
+    <img src="" alt="">
+    <div class="caption"></div>
+    <button class="next">&#10095;</button>
+</div>
+
+<script>
+const galleryItems = document.querySelectorAll('.gallery-item img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('img');
+const captionText = lightbox.querySelector('.caption');
+const closeBtn = lightbox.querySelector('.close');
+const prevBtn = lightbox.querySelector('.prev');
+const nextBtn = lightbox.querySelector('.next');
+
+let currentIndex = 0;
+
+// Abrir lightbox
+galleryItems.forEach((img, index)=>{
+    img.addEventListener('click', ()=>{
+        currentIndex = index;
+        showImage();
+        lightbox.style.display = 'flex';
+    });
+});
+
+// Mostrar imagem
+function showImage(){
+    const img = galleryItems[currentIndex];
+    lightboxImg.src = img.src;
+    captionText.textContent = img.alt;
+}
+
+// Fechar lightbox
+closeBtn.addEventListener('click', ()=>lightbox.style.display='none');
+lightbox.addEventListener('click', (e)=>{
+    if(e.target===lightbox) lightbox.style.display='none';
+});
+
+// Navegar com botões
+nextBtn.addEventListener('click', ()=>{
+    currentIndex = (currentIndex +1) % galleryItems.length;
+    showImage();
+});
+prevBtn.addEventListener('click', ()=>{
+    currentIndex = (currentIndex -1 + galleryItems.length) % galleryItems.length;
+    showImage();
+});
+
+// Navegar com teclado
+document.addEventListener('keydown',(e)=>{
+    if(lightbox.style.display==='flex'){
+        if(e.key==='ArrowRight'){
+            currentIndex = (currentIndex +1) % galleryItems.length;
+            showImage();
+        }else if(e.key==='ArrowLeft'){
+            currentIndex = (currentIndex -1 + galleryItems.length) % galleryItems.length;
+            showImage();
+        }else if(e.key==='Escape'){
+            lightbox.style.display='none';
+        }
+    }
+});
+</script>
+        
+    </main>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-login">
+            <button class="modal-close">&times;</button>
+            
+            <div class="login-container">
+                <h1>ÁREA RESTRITA</h1>
+                <p class="login-subtitle">Selecione sua categoria</p>
+                
+                <!-- Seleção de categoria -->
+                <div class="login-type-selection">
+                    <button class="type-btn active" data-type="estudante">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Estudante</span>
+                    </button>
+                    <button class="type-btn" data-type="coordenador">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Coordenador</span>
+                    </button>
+                </div>
+                
+                <!-- Formulário de login -->
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email ou ID do Estudante</label>
+                        <input type="text" id="email" name="email" placeholder="seu.email@ipikk.ao" required>
+                        <span id="email-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-input-group">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span id="senha-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-check">
+                            <input type="checkbox" id="lembrar">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+                
+                <!-- Mensagem de erro geral -->
+                <div id="login-error-message" class="general-error" style="display: none;"></div>
+                
+                <!-- Loading -->
+                <div id="login-loading" class="login-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Autenticando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-contact">
+                    <span><i class="fas fa-envelope"></i> *************</span>
+                    <span><i class="fas fa-phone"></i> +244 ***********</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IPIKK</h3>
+                    <p>Instituto Politécnico Industrial do Kilamba Kiaxi Nº 8056 "Nova Vida" - Formação técnica de excelência para o desenvolvimento de Angola.</p>
+                    <p><i class="fas fa-envelope"></i> ************</p>
+                    <p><i class="fas fa-phone"></i> +244 **********</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Oferta Formativa</h3>
+                    <ul>
+                        <li><a href="#">Construção Civil</a></li>
+                        <li><a href="#">Eletricidade Industrial</a></li>
+                        <li><a href="#">Mecânica Industrial</a></li>
+                        <li><a href="#">Informática</a></li>
+                        <li><a href="#">Tecnologias de Móveis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ligações Úteis</h3>
+                    <ul>
+                        <li><a href="#">Governo de Angola</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>IPIKK © 2025 - Todos Direitos Reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../../script/responsividade.js"></script>
+    <script src="../../script/script.js"></script>
+    
+
+    <script src="../../script/login.js"></script>
+    <script src="../../script/topo.js"></script>
+</body>
+</html>

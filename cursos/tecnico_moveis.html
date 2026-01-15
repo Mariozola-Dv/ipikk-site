@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Técnico de Móveis</title>
+<link rel="shortcut icon" href="../icones/Imovel.ico" type="image/x-icon">
+
+<style>
+:root{
+  --accent:rgb(225, 31, 9);
+  --txt:#fff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html,body{
+  height:100%;
+  font-family:Inter,Arial;
+  color:var(--txt);
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('../img/TI.jpg') center/cover no-repeat;
+  filter:brightness(.6);
+  z-index:-3;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  left:0; right:0; top:0;
+  height: 100px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 28px;
+  z-index:30;
+  background:#5a59596d;
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+header .logo{
+  font-size:25px;
+  font-weight:700;
+  color:white;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+nav a{
+  position:relative;
+  color:var(--txt);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  left:8px;
+  right:8px;
+  bottom:6px;
+  height:2px;
+  background:transparent;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:transform .28s;
+}
+
+nav a:hover::after{
+  background:#fff;
+  transform:scaleX(1);
+}
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+  gap:5px;
+}
+
+.nav-toggle span{
+  width:25px; height:3px;
+  background:white;
+  display:block;
+}
+
+.btn-restrita{
+  background:var(--accent);
+  padding:8px 14px;
+  font-weight:700;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:110px 20px;
+  text-align:center;
+}
+
+h1{font-size:50px;font-weight:800;}
+.sub-hero{margin-top:10px;opacity:.9;margin-bottom:22px;}
+
+.btn-group{
+  margin-top:24px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn,.btn-outline{
+  padding:10px 22px;
+  border-radius:8px;
+  font-weight:700;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.btn{background:var(--accent);color:white;}
+.btn-outline{border:2px solid #878686;color:red;}
+
+/* SECTIONS */
+main{display:flex;flex-direction:column;justify-content:center;align-items:center;}
+
+.section{
+  max-width:1000px;
+  padding: 25px 50px;
+  display:none;
+  border-radius:12px;
+  background:rgba(243, 47, 25, 0.776);
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+#typing::after {
+  content: "|";
+  margin-left: 3px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.section.active{display:block;}
+.titulo{text-align:center;margin-bottom:16px;font-size:32px;font-weight:700;}
+.lista{margin-left:18px;line-height:1.7rem;margin-top:10px;}
+
+footer{padding:25px;text-align:center;opacity:.7;margin-top:40px;}
+
+/* MODAIS */
+.modal-bg{
+  position:fixed;
+  inset:0;
+  background:transparent;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  backdrop-filter:blur(4px);
+}
+.modal-bg.active{display:flex;}
+
+.modal{
+  background:var(--accent);
+  padding:28px;
+  border-radius:12px;
+  width:380px;
+  max-width:92%;
+  border:1px solid rgba(255,255,255,0.18);
+}
+.modal h3{text-align:center;margin-bottom:16px;}
+.modal label{display:block;margin-top:10px;font-weight:600;}
+.modal input, select{width:100%;padding:8px;margin-top:6px;border-radius:6px;border:none;}
+.close{cursor:pointer;float:right;opacity:.7;font-weight:800;}
+
+/* RESPONSIVIDADE */
+@media (max-width:1024px){
+  h1{font-size:40px;}
+  .titulo{font-size:28px;}
+  .section{padding:25px 30px;}
+}
+
+@media (max-width:768px){
+  header{flex-direction:row;justify-content:space-between;height:auto;padding:15px;}
+  nav{
+    position:fixed;
+    top:72px;
+    right:-250px;
+    flex-direction:column;
+    gap:15px;
+    background:#5a59596d;
+    width:200px;
+    padding:15px;
+    height:calc(100vh - 72px);
+    transition:right 0.3s ease;
+    z-index:29;
+  }
+  nav.active{right:0;}
+  .nav-toggle{display:flex;}
+  h1{font-size:36px;}
+  .sub-hero{font-size:16px;}
+  .btn-group{flex-direction:column;gap:12px;}
+  .section{padding:20px;}
+}
+
+@media (max-width:480px){
+  h1{font-size:28px;}
+  .titulo{font-size:24px;}
+  .sub-hero{font-size:14px;}
+  nav a{padding:6px 8px;font-size:14px;}
+  .btn,.btn-outline{padding:8px 16px;font-size:14px;}
+  .section{padding:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="logo">Técnico de Móveis</div>
+  <div class="nav-toggle" id="navToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <nav id="navMenu">
+      <a href="../index.html">Início</a>
+      <a data-target="sobre" href="#sobre">Sobre</a>
+      <a data-target="disciplinas" href="#disciplinas">Disciplinas</a>
+      <a data-target="atuacao" href="#atuacao">Atuação</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+    <div>
+      <h1><span id="typing"></span></h1>
+      <p class="sub-hero">Formação completa em Técnico de Móveis.</p>
+    </div>
+</section>
+
+<section id="sobre" class="section active">
+  <h2 class="titulo">Sobre o Curso</h2>
+  <p>Este curso, foi criado no ano de 2016, no interesse de salvaguardar o sector industrial e económico, na resolução de problemas locais e não só, no âmbito das políticas estratégicas do desenvolvimento do País; Visa habilitar profissionais para coordenar os processos de fabricação e desenvolvimento de móveis e esquadrias, controlando a qualidade e conformidade de processos e peças de acordo com normas técnicas, de saúde, de segurança, de qualidade, ergonómicas e ambientais.</p>
+</section>
+
+<section id="disciplinas" class="section">
+  <h2 class="titulo">Disciplinas</h2>
+  <ul class="lista">
+    <li>Fundações e Estruturas</li>
+    <li>Técnico de Móveis</li>
+    <li>Medições e Orçamentos</li>
+    <li>Normas de segurança</li>
+  </ul>
+</section>
+
+<section id="atuacao" class="section">
+  <h2 class="titulo">Mercado de Trabalho</h2>
+  <ul class="lista">
+    <li>Instalação de Móveis e outros</li>
+    <li>Projetos Técnicos e públicos</li>
+  </ul>
+</section>
+
+<section id="links" class="section">
+  <h2 class="titulo">Links Úteis</h2>
+  <ul class="lista">
+    <li><a target="_blank" href="#"><abbr title="Jorge Manuel">JM😎</abbr></a> Aqui podem constar links úteis</li>
+  </ul>
+</section>
+
+<section id="restrita" class="section">
+  <h2 class="titulo">Área Restrita</h2>
+  <p>Acesse como estudante ou solicite credenciais.</p>
+  <div class="btn-group">
+     <button class="btn" id="btnLogin">Login</button>
+     <button class="btn-outline" id="btnSolicitar">Solicitar acesso</button>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2025 - Técnico de Móveis</footer>
+
+<div class="modal-bg" id="modalLogin">
+  <div class="modal">
+      <span class="close" data-close="modalLogin">X</span>
+      <h3>Login do Aluno</h3>
+      <label>Nome completo</label>
+      <input type="text" placeholder="Digite seu nome">
+      <label>Nº do processo</label>
+      <input type="number" placeholder="0000">
+      <label>Senha</label>
+      <input type="password" placeholder="******">
+      <button class="btn" style="margin-top:15px;width:100%">Entrar</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalAcesso">
+  <div class="modal">
+      <span class="close" data-close="modalAcesso">X</span>
+      <h3>Solicitar acesso</h3>
+      <label>Tipo de acesso:</label>
+      <select>
+        <option>Aluno</option>
+        <option>Professor</option>
+        <option>Coordenador</option>
+      </select>
+      <label>Nome completo</label>
+      <input type="text">
+      <label>Email de contacto</label>
+      <input type="email">
+      <button class="btn" style="margin-top:15px;width:100%">Enviar pedido</button>
+  </div>
+</div>
+
+<script>
+/* MENU HAMBURGUER */
+const navToggle = document.getElementById("navToggle");
+const navMenu = document.getElementById("navMenu");
+navToggle.onclick = () => navMenu.classList.toggle("active");
+
+/* FECHAR MENU AO CLICAR FORA */
+document.addEventListener('click', e=>{
+  if(!navMenu.contains(e.target) && !navToggle.contains(e.target)){
+    navMenu.classList.remove("active");
+  }
+});
+
+/* NAVEGAÇÃO INTERNA */
+document.querySelectorAll('nav a').forEach(a =>
+  a.addEventListener('click', e=>{
+    if(a.getAttribute("href")==="../index.html") return;
+    e.preventDefault();
+    const t = a.dataset.target;
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(t).classList.add('active');
+    document.getElementById(t).scrollIntoView({behavior:'smooth'});
+    navMenu.classList.remove("active");
+  })
+);
+
+/* MODAIS */
+document.getElementById('btnLogin').onclick=()=>
+  document.getElementById('modalLogin').classList.add('active');
+
+document.getElementById('btnSolicitar').onclick=()=>
+  document.getElementById('modalAcesso').classList.add('active');
+
+document.querySelectorAll('.close').forEach(c=>{
+  c.onclick=()=> document.getElementById(c.dataset.close).classList.remove('active');
+});
+
+/* TYPING */
+const text = "Técnico de Móveis";
+const el = document.getElementById("typing");
+
+let i = 0;
+let del = false;
+
+const startDelay = 2000;     // delay inicial
+const endDelay = 1500;       // pausa no fim do texto
+const restartDelay = 1500;  // pausa antes de reescrever
+
+function type() {
+  el.textContent = text.slice(0, i);
+
+  if (!del && i < text.length) {
+    // escrevendo
+    i++;
+    setTimeout(type, 110);
+    return;
+  }
+
+  if (!del && i === text.length) {
+    // terminou de escrever → pausa
+    setTimeout(() => del = true, endDelay);
+    setTimeout(type, endDelay);
+    return;
+  }
+
+  if (del && i > 0) {
+    // apagando
+    i--;
+    setTimeout(type, 60);
+    return;
+  }
+
+  if (del && i === 0) {
+    // terminou de apagar → pausa → volta a escrever
+    del = false;
+    setTimeout(type, restartDelay);
+    return;
+  }
+}
+
+// inicia após delay inicial
+setTimeout(type, startDelay);
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let w,h,particles=[],count=80;
+function size(){w=canvas.width=innerWidth; h=canvas.height=innerHeight;}
+size();
+addEventListener("resize",size);
+
+class P{
+  constructor(){this.x=Math.random()*w; this.y=Math.random()*h; this.vx=(Math.random()-0.5)*3.5; this.vy=(Math.random()-0.5)*3.5; this.r=2;}
+  move(){this.x+=this.vx; this.y+=this.vy; if(this.x<0)this.x=w; if(this.x>w)this.x=0; if(this.y<0)this.y=h; if(this.y>h)this.y=0;}
+}
+
+for(let i=0;i<count;i++){ particles.push(new P); }
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach((p,i)=>{
+    p.move();
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle= "rgb(225, 31, 9)";
+    ctx.fill();
+    for(let j=i+1;j<count;j++){
+      let p2=particles[j];
+      let d=Math.hypot(p.x-p2.x,p.y-p2.y);
+      if(d<120){ctx.strokeStyle="#ffffff22"; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();}
+    }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>

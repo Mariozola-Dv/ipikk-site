@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPIIK-NV</title>
+
+    <!-- Links que sustentam o index do site -->
+    <link rel="stylesheet" href="../../estilos/style.css">
+    <link rel="shortcut icon" href="../../ipikk.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <!-- Links para o sistema de login -->
+    <link rel="stylesheet" href="../../estilos/login.css">
+    
+
+    <!-- Links para Sobre / capacidade e infraestrutura -->
+    <style>
+        header{
+            background-color: white;
+        }
+        header .nav-menu a{
+            color: black;
+        }
+        body{
+            background-image: none;
+        }
+        /* SOBRE NÓS */
+        #sobre{
+            background-color: white;
+            margin-top: 120px;
+            margin-bottom: 50px;
+        }
+
+        .sobre {
+            margin-top: 120px;
+            text-align: center;
+            /*background: linear-gradient(180deg, #7abdeb 0%, #1e3a8a     100%);*/
+            animation: fadeDown 1s ease forwards;
+            opacity: 0;
+            height: 400px;
+            background-image: url(../../img/escola_ipikk.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            border-top: 5px solid #1e3a8a;
+        }
+
+        .sobre h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+        }
+
+        #teste{
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        #quem {
+            max-width: 1200px;
+            margin: 50px auto;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            animation: fadeUp 1.2s ease forwards;
+            opacity: 0;
+        }
+
+        #quem .info {
+            flex: 1;
+        }
+
+        #quem h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #1e4ba1;
+            margin-bottom: 15px;
+        }
+
+        #quem p {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+
+        .rota {
+            flex: 1;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0px 8px 25px rgba(0,0,0,0.2);
+            max-height: 300px;
+        }
+
+        .slides {
+            display: flex;
+            width: 300%;
+            animation: slideShow 12s infinite;
+        }
+
+        .slides img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        @keyframes slideShow {
+            0% {margin-left: 0;} 
+            33% {margin-left: -100%;}
+            66% {margin-left: -200%;}
+            100% {margin-left: 0;}
+        }
+
+
+        #somos {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px 100px;
+            display: flex;
+            justify-content: center;
+            display: grid;
+            height: 470px;
+            grid-template-columns: repeat(3, 330px);
+            gap: 30px;
+            animation: fadeUp 1.5s ease forwards;
+            opacity: 0;
+        }
+
+        .caixa {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0px 7px 25px rgba(0,0,0,0.12);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 370px;
+        }
+
+        .caixa:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 15px 40px rgba(0,0,0,0.20);
+        }
+
+        .icone {
+            font-size: 50px;
+            color: #1e4ba1;
+            margin-bottom: 15px;
+        }
+
+        .caixa h2 {
+            font-size: 23px;
+            font-weight: 700;
+            color: #1e4ba1;
+            margin-bottom: 12px;
+        }
+
+        .caixa p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+
+        .caixa p strong { color: #1e4ba1; }
+
+
+        @keyframes fadeUp {
+            0% {opacity: 0; transform: translateY(40px);}100% {opacity:1; transform: translateY(0);}
+        }
+        @keyframes fadeDown {
+            0% {opacity: 0; transform: translateY(-40px);}100% {opacity:1; transform: translateY(0);}
+        }
+
+        @media (max-width: 900px) {
+            #quem {
+                flex-direction: column;
+            }
+            .rota {
+                max-height: 250px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sobre h1 {font-size: 32px;}
+            #quem .info p {font-size: 16px;}
+        }
+
+
+        /* Sistema de Variáveis para fácil adaptação */
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #eff6ff;
+            --radius: 16px;
+            --transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ipil-component {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            box-sizing: border-box;
+            color: #334155;
+            font-family: system-ui, -apple-system, sans-serif;
+            margin-bottom: 150px;
+        }
+
+        /* Grid Inteligente: Muda de 1 para 2 ou 3 colunas automaticamente */
+        .ipil-grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-bottom: 25px;
+        }
+
+        .ipil-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: showUp 0.6s forwards;
+        }
+
+        .ipil-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -5px rgba(30, 58, 138, 0.15);
+            border-color: var(--secondary);
+        }
+
+        /* Animações */
+        @keyframes showUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos Internos */
+        .ipil-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .ipil-icon { width: 40px; height: 40px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; fill: var(--primary); }
+        
+        .ipil-badge {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse { width: 8px; height: 8px; background: var(--secondary); border-radius: 50%; box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); animation: pulse 2s infinite; }
+        @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); } 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } }
+
+        /* Stats Grid Otimizado */
+        .ipil-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            text-align: center;
+        }
+
+        .stat-item { padding: 10px; }
+        .stat-val { display: block; font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+        .stat-lab { font-size: 0.7rem; text-transform: uppercase; color: #64748b; letter-spacing: 1px; }
+
+        /* Galeria com Aspect Ratio fixo para não quebrar layout */
+        .ipil-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-box {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            background: #000;
+        }
+
+        .gallery-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: var(--transition); }
+        .gallery-box:hover img { transform: scale(1.1); opacity: 0.4; }
+        .gallery-label { position: absolute; bottom: 15px; left: 15px; color: #fff; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; }
+
+        /* ========================= */
+/* RESPONSIVIDADE SOBRE NÓS */
+/* ========================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .sobre{
+        margin-top: 105px;
+        height: 200px;
+    }
+    .sobre h1{
+        font-size: 30px;
+    }
+    #quem { flex-direction: column; gap: 30px; padding: 20px; }
+    #quem .info { width: 100%; text-align: center; }
+    #quem .info p { font-size: 15px; line-height: 1.6; }
+    .rota { width: 100%; max-height: 250px; }
+    .slides img { height: 250px; }
+
+    #somos { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); height: auto; padding: 40px 20px; }
+    .caixa { height: auto; padding: 30px 20px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sobre h1 { font-size: 28px; }
+    #quem .info p { font-size: 14px; }
+    #quem { gap: 20px; padding: 10px; }
+    .rota { max-height: 200px; }
+    .slides img { height: 200px; }
+
+    #somos { grid-template-columns: 1fr; gap: 20px; padding: 30px 15px; }
+    .caixa { padding: 20px 15px; text-align: center; height: auto; }
+    .caixa h2 { font-size: 20px; }
+    .caixa p { font-size: 14px; line-height: 1.5; }
+    .icone { font-size: 40px; margin-bottom: 10px; }
+}
+
+/* Pequenos dispositivos / celulares finos */
+@media (max-width: 480px) {
+    .sobre h1 { font-size: 24px; }
+    #quem .info h2 { font-size: 22px; }
+    #quem .info p { font-size: 13px; }
+    .rota { max-height: 180px; }
+    .slides img { height: 180px; }
+    #somos { padding: 20px 10px; gap: 15px; }
+    .caixa { padding: 15px 10px; }
+    .caixa h2 { font-size: 18px; }
+    .caixa p { font-size: 13px; }
+    .icone { font-size: 35px; }
+}
+
+
+    </style>
+    
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../../ipikk.png" alt="">
+        </div>
+        <div class="mobile-menu">☰</div>
+        <div class="nav">
+            <ul class="nav-menu" type="none">
+                 <a href="../../index.html">
+                     <li onclick="scrollToSection('../inicio')" > <a href="../../index.html" class="has-underline">Início</a></li>
+                 </a>
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" onclick="scrollToSection('cursos-tecnicos')">Oferta Formativa</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="#">Construção Civil</a>
+        
+                            <ul class="submenu2" class="cc">
+                                <li><a href="../../cursos/construcao_civil.html">Técnicas De Obras De Construção Civil</a></li>
+                                <li><a href="../../cursos/desenhador_projetista.html">Desenhador Projectista</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Eletricidade</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="../../cursos/electricidade.html">Energia E Instalações elétricas</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Mecânica</a>
+        
+                            <ul class="submenu2" class="fc">
+                                <li><a href="../../cursos/frio_climatizacao.html">Frio E Climatização</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Informática</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="../../cursos/gsi.html">Gestão De Sistemas Informáticos</a></li>
+                                <li><a href="../../cursos/informatica.html">Técnico De Informática</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="#">Tecnologias de Móveis</a>
+        
+                            <ul class="submenu2" class="tm">
+                                <li><a href="../../cursos/tecnico_moveis.html">Técnico Em Tecnologia De Móveis</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" class="nav-link" >Sobre</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="sobre.html" class="nav-link">Quem Somos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Institucional</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="director.html">Perfil do director</a></li>
+                                <li><a href="orgaos.html">Orgãos Directivos</a></li>
+                                <li><a href="ex-director.html">Ex-Director</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="normativos.html">Normativos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Alumni</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="percurso.html">Percurso</a></li>
+                                <li><a href="galeria_alumni.html">Galeria de Alumni</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="escolas_filiadas.html">Escolas Filiadas</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                    <li onclick="scrollToSection('noticias')" ><a href="../noticia.html" class="has-underline">Notícias</a></li>
+                <li ><a href="../galeria.html" class="has-underline"  class="nav-link">Galerias</a></li>
+                <li ><a href="../bibloteca.html" class="has-underline"  class="nav-link">Biblioteca</a></li>
+                    <li onclick="scrollToSection('contato')" ><a href="../../index.html#contato" class="has-underline">Contactos</a></li>
+            </ul>
+            <div class="bot"><a href="#" class="area-restrita" id="open-login">ÁREA RESTRITA</a></div>
+        </div>
+    </header>
+
+    <!-- Botão que leva ao topo -->
+    <div id="topo"><i>&#9650;</i></div>
+
+    <main>
+        <div class="sobre">
+            <div id="teste"><h1>Sobre Nós</h1></div>
+        </div>
+        <section id="sobre">
+                <section id="quem">
+                    <div class="info">
+                        <h2>Quem Somos?</h2>
+                        <p>
+                            "Um diferencial para a sua formação". O Instituto Politécnico Industrial do Kilamba Kiaxi nº 8056 “ Nova Vida”, hoje, ontem designado Instituto Médio Politécnico nº 6053 “ Nova Vida”, sendo criado pelo despacho nº328/08 aos 26 de Agosto de 2008 e inaugurado aos 27 de Março de 2009 pelo então Ministro Da Educação, Dr. António Burity da Silva Neto, que posteriormente sofreu uma alteração na sua designação para Instituto Médio Politécnico nº2037.
+        
+                        </p>
+                    </div>
+        
+                    <div class="rota">
+                        <div class="slides">
+                            <img src="../../img/Nova pasta/77RS5bJyWSqVxP5RrA393D8xQuFQdFOnRhxUdifU.jpg" />
+                            <img src="../../img/Nova pasta/7xoQ80isIvV6TfK3vHyLghbTb8OdcHY7ocLtwket.jpg" />
+                            <img src="../../img/Nova pasta/spufeFFMhAJcYCTewtlBZhIQHZGUghmk9beuwBAN.jpg" />
+                            <img src="../../img/Nova pasta/YScrmh5qX0ScJ8O4ZIXrFiOnhGfyNslY1eSUsnDZ.jpg" />
+                           
+                        </div>
+                    </div>
+                </section>
+        
+        
+                <section id="somos">
+                    <div class="caixa">
+                        <i class="fa-solid fa-eye icone"></i>
+                        <h2>Visão</h2>
+                        <p>A nossa visão enquadra-se nos princípios enunciados no perfil do aluno à saída da escolaridade obrigatória para a resolução de problemas industriais e pressupõe um compromisso no sentido da auto responsabilização dos diferentes agentes educativos.</p>
+                    </div>
+        
+                    <div class="caixa">
+                        <i class="fa-solid fa-bullseye icone"></i>
+                        <h2>Missão</h2>
+                        <p>Educar e formar cidadãos autónomos, responsáveis, comprometidos, críticos, criativos, solidários e capazes de conviver na diversidade e complexidade. Preparar para um profissionalismo excelente na area desejada com pontualidade e competencias.</p>
+                    </div>
+        
+                    <div class="caixa">
+                        <i class="fa-solid fa-hand-holding-heart icone"></i>
+                        <h2>Valores</h2>
+                        <p><strong>Competência:</strong> Soluções modernas.</p>
+                        <p><strong>Disciplina:</strong> Prioridade máxima.</p>
+                        <p><strong>Excelência:</strong> Qualidade em tudo.</p>
+                        <p><strong>Rigor:</strong> Transparência total.</p>
+                        <p><strong>Assiduidade:</strong> Respeito pelo futuro.</p>
+                        <p><strong>Pontualidade:</strong> Respeito pelo futuro.</p>
+                        <p><strong>Liberdade:</strong> Respeito pelo futuro.</p>
+                        
+                    </div>
+                </section>
+        </section>
+
+
+        <section class="outra">
+            <div class="ipil-component">
+    
+                <div class="ipil-grid">
+                    <div class="ipil-card" style="animation-delay: 0.1s;">
+                        <div class="ipil-header">
+                            <div class="ipil-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                            </div>
+                            <h3 style="color:var(--primary)">Dados do Instituto</h3>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div><small class="stat-lab">Nome</small><br><strong>IPIKK - NV</strong></div>
+                            <div><small class="stat-lab">Sigla</small><br><strong style="color:var(--secondary)">IPIKK</strong></div>
+                            <div><small class="stat-lab">Fundação</small><br><strong>1952</strong></div>
+                            <div><small class="stat-lab">Contato</small><br><strong>923 989 918</strong></div>
+                        </div>
+                    </div>
+            
+                    <div class="ipil-card" style="animation-delay: 0.2s; border-right: 4px solid var(--primary);">
+                        <div class="ipil-header">
+                            <div class="ipil-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            </div>
+                            <h3 style="color:var(--primary)">Localização</h3>
+                        </div>
+                        <p style="margin-bottom: 15px;"><strong>Luanda, Nova Vida</strong></p>
+                        <div class="ipil-badge">
+                            <span class="pulse"></span> Localizado no Coração de Luanda
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="ipil-card" style="animation-delay: 0.3s; margin-bottom: 25px;">
+                    <h4 style="text-align:center; margin-bottom:20px; color:var(--primary); font-size:0.8rem; letter-spacing:2px;">CAPACIDADE E INFRAESTRUTURA</h4>
+                    <div class="ipil-stats">
+                        <div class="stat-item"><span class="stat-val">11</span><span class="stat-lab">Laboratórios</span></div>
+                        <div class="stat-item"><span class="stat-num stat-val">3</span><span class="stat-lab">Turnos</span></div>
+                        <div class="stat-item"><span class="stat-num stat-val">36</span><span class="stat-lab">Alunos/S</span></div>
+                        <div class="stat-item"><span class="stat-num stat-val">48</span><span class="stat-lab">Salas</span></div>
+                        <div class="stat-item"><span class="stat-num stat-val">5184</span><span class="stat-lab">Vagas</span></div>
+                        <div class="stat-item"><span class="stat-num stat-val">10ª-13ª</span><span class="stat-lab">Classes</span></div>
+                    </div>
+                </div>
+            
+                <div class="ipil-gallery">
+                    <div class="gallery-box" style="animation: showUp 0.6s 0.4s forwards; opacity:0;">
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=500" alt="Biblioteca">
+                        <div class="gallery-label">Biblioteca</div>
+                    </div>
+                    <div class="gallery-box" style="animation: showUp 0.6s 0.5s forwards; opacity:0;">
+                        <img src="https://images.unsplash.com/photo-1586165368502-1bad197a6461?w=500" alt="Xadrez">
+                        <div class="gallery-label">Laboratórios</div>
+                    </div>
+                    <div class="gallery-box" style="animation: showUp 0.6s 0.6s forwards; opacity:0;">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500" alt="Estudantes">
+                        <div class="gallery-label">Vida Estudantil</div>
+                    </div>
+                </div>
+            
+            </div>
+        </section>
+
+        
+        
+    </main>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-login">
+            <button class="modal-close">&times;</button>
+            
+            <div class="login-container">
+                <h1>ÁREA RESTRITA</h1>
+                <p class="login-subtitle">Selecione sua categoria</p>
+                
+                <!-- Seleção de categoria -->
+                <div class="login-type-selection">
+                    <button class="type-btn active" data-type="estudante">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Estudante</span>
+                    </button>
+                    <button class="type-btn" data-type="coordenador">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Coordenador</span>
+                    </button>
+                </div>
+                
+                <!-- Formulário de login -->
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email ou ID do Estudante</label>
+                        <input type="text" id="email" name="email" placeholder="seu.email@ipikk.ao" required>
+                        <span id="email-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-input-group">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span id="senha-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-check">
+                            <input type="checkbox" id="lembrar">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+                
+                <!-- Mensagem de erro geral -->
+                <div id="login-error-message" class="general-error" style="display: none;"></div>
+                
+                <!-- Loading -->
+                <div id="login-loading" class="login-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Autenticando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-contact">
+                    <span><i class="fas fa-envelope"></i> *************</span>
+                    <span><i class="fas fa-phone"></i> +244 ***********</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IPIKK</h3>
+                    <p>Instituto Politécnico Industrial do Kilamba Kiaxi Nº 8056 "Nova Vida" - Formação técnica de excelência para o desenvolvimento de Angola.</p>
+                    <p><i class="fas fa-envelope"></i> ************</p>
+                    <p><i class="fas fa-phone"></i> +244 **********</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Oferta Formativa</h3>
+                    <ul>
+                        <li><a href="#">Construção Civil</a></li>
+                        <li><a href="#">Eletricidade Industrial</a></li>
+                        <li><a href="#">Mecânica Industrial</a></li>
+                        <li><a href="#">Informática</a></li>
+                        <li><a href="#">Tecnologias de Móveis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ligações Úteis</h3>
+                    <ul>
+                        <li><a href="#">Governo de Angola</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>IPIKK © 2025 - Todos Direitos Reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../../script/responsividade.js"></script>
+    <script src="../../script/script.js"></script>
+    
+
+    <script src="../../script/login.js"></script>
+    <script src="../../script/topo.js"></script>
+</body>
+</html>

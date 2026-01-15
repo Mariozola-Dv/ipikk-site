@@ -1,0 +1,16 @@
+[
+  {
+    "id": "COORD001",
+    "nome": "Dr. Adilson Neves",
+    "email": "adilson.neves@ipikk.ao",
+    "senha": "admin123",
+    "funcao": "Coordenador Geral"
+  },
+  {
+    "id": "COORD002",
+    "nome": "Eng. Isabel Costa",
+    "email": "isabel.costa@ipikk.ao",
+    "senha": "admin123",
+    "funcao": "Coordenadora de Cursos"
+  }
+]

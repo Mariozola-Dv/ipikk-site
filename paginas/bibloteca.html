@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPIIK-NV</title>
+
+    <!-- Links que sustentam o index do site -->
+    <link rel="stylesheet" href="../estilos/style.css">
+    <link rel="shortcut icon" href="../ipikk.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <!-- Links para o sistema de login -->
+    <link rel="stylesheet" href="../estilos/login.css">
+    
+
+    <!-- Links para Sobre / capacidade e infraestrutura -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        header{
+            background-color: white;
+        }
+        header .nav-menu a{
+            color: black;
+        }
+        body{
+            background-image: none;
+        }
+
+/* HEADER */
+div.cabeca{
+    margin-top: 120px;
+    z-index:1000;
+    background:linear-gradient(-45deg,#0f172a,#1e3a8a,#2563eb,#1e40af);
+    background-size:400% 400%;
+    animation:gradientBG 6s ease infinite;
+    padding:35px 15px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+
+div.cabeca .icon{
+    font-size:64px;
+    margin-bottom:10px;
+}
+
+div.cabeca h1{
+    font-size:28px;
+    font-weight:700;
+}
+
+div.cabeca p{
+    font-size:14px;
+    opacity:0.9;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* SEARCH */
+.search-box{
+    max-width:520px;
+    margin:25px auto;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px 18px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    font-size:15px;
+    background:#1e40af;
+    color:white;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.search-box input::placeholder{
+    color:#c7d2fe;
+}
+
+/* COURSES */
+.section{
+    padding:40px 25px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.courses{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.course{
+    background:white;
+    border-radius:18px;
+    padding:30px 20px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.35s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.course i{
+    font-size:46px;
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.course h3{
+    font-size:15px;
+    color:#1f2937;
+}
+
+.course:hover{
+    transform:translateY(-8px);
+}
+
+/* BOOKS */
+.books{
+    display:none;
+    animation:fadeUp 0.6s ease;
+}
+
+.book-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.book{
+    background:white;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.book h4{
+    color:#1e3a8a;
+    margin-bottom:6px;
+}
+
+.book p{
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.book a{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:25px;
+    background:linear-gradient(90deg,#2563eb,#1e40af);
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    margin-right:8px;
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+    .courses{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+    .courses{grid-template-columns:1fr;}
+}
+    #sobre{
+            background-color: white;
+            margin-top: 120px;
+            margin-bottom: 50px;
+        }
+
+        .sobre {
+            margin-top: 120px;
+            text-align: center;
+            /*background: linear-gradient(180deg, #7abdeb 0%, #1e3a8a     100%);*/
+            animation: fadeDown 1s ease forwards;
+            opacity: 0;
+            height: 400px;
+            background-image: url(../img/escola_ipikk.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            border-top: 5px solid #1e3a8a;
+        }
+
+        .sobre h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+        }
+
+        #teste{
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeDown {
+            0% {opacity: 0; transform: translateY(-40px);}100% {opacity:1; transform: translateY(0);}
+        }
+
+        nav{
+  position:absolute;
+  top:30px;
+  left:40px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  opacity:.7;
+}
+
+nav a:hover{opacity:1; font-weight:700;}
+    </style>
+    
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../ipikk.png" alt="">
+        </div>
+        <div class="mobile-menu">☰</div>
+        <div class="nav">
+            <ul class="nav-menu" type="none">
+                     <li onclick="scrollToSection('../inicio')" > <a href="../index.html" class="has-underline">Início</a></li>
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" onclick="scrollToSection('cursos-tecnicos')">Oferta Formativa</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="#">Construção Civil</a>
+        
+                            <ul class="submenu2" class="cc">
+                                <li><a href="../cursos/construcao_civil.html">Técnicas De Obras De Construção Civil</a></li>
+                                <li><a href="../cursos/desenhador_projetista.html">Desenhador Projectista</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Eletricidade</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="../cursos/electricidade.html">Energia E Instalações elétricas</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Mecânica</a>
+        
+                            <ul class="submenu2" class="fc">
+                                <li><a href="../cursos/frio_climatizacao.html">Frio E Climatização</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Informática</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="../cursos/gsi.html">Gestão De Sistemas Informáticos</a></li>
+                                <li><a href="../cursos/informatica.html">Técnico De Informática</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="#">Tecnologias de Móveis</a>
+        
+                            <ul class="submenu2" class="tm">
+                                <li><a href="../cursos/tecnico_moveis.html">Técnico Em Tecnologia De Móveis</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" class="nav-link" >Sobre</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="sobre/sobre.html" class="nav-link">Quem Somos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Institucional</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="sobre/director.html">Perfil do director</a></li>
+                                <li><a href="sobre/orgaos.html">Orgãos Directivos</a></li>
+                                <li><a href="sobre/ex-director.html">Ex-Director</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="sobre/normativos.html">Normativos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Alumni</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="sobre/percurso.html">Percurso</a></li>
+                                <li><a href="sobre/galeria_alumni.html">Galeria de Alumni</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="sobre/escolas_filiadas.html">Escolas Filiadas</a>
+                        </li>
+                    </ul>
+                </li>
+            
+                    <li onclick="scrollToSection('noticias')" ><a href="noticia.html" class="has-underline">Notícias</a></li>
+                <li ><a href="galeria.html" class="has-underline"  class="nav-link">Galerias</a></li>
+                <li ><a href="bibloteca.html" class="has-underline"  class="nav-link">Biblioteca</a></li>
+                    <li onclick="scrollToSection('contato')" ><a href="../index.html#contato" class="has-underline">Contactos</a></li>
+            </ul>
+            <div class="bot"><a href="#" class="area-restrita" id="open-login">ÁREA RESTRITA</a></div>
+        </div>
+    </header>
+
+    <!-- Botão que leva ao topo -->
+    <div id="topo"><i>&#9650;</i></div>
+
+    <main>
+        
+    <div class="cabeca">
+        <nav><a href="bibloteca.html">←</a></nav>
+        <div class="icon"><i class="fa-solid fa-book-open"></i></div>
+        <h1>Biblioteca do Instituto Politécnico Nova Vida</h1>
+        <p>Conhecimento técnico organizado por cursos</p>
+    </div>
+
+
+<div class="search-box" id="searchBox" style="display:none;">
+    <input type="text" id="searchInput" placeholder="Pesquisar livro ou autor...">
+</div>
+
+<section class="section">
+    <div id="courseSection" class="courses"></div>
+    <div id="bookSection" class="books">
+        <div class="book-grid" id="bookGrid"></div>
+    </div>
+</section>
+
+<script>
+const courses=[
+{name:"Técnico em Tecnologias de Móveis",icon:"fa-couch"},
+{name:"Gestão de Sistemas Informáticos",icon:"fa-network-wired"},
+{name:"Técnico de Informática",icon:"fa-laptop-code"},
+{name:"Frio e Climatização",icon:"fa-snowflake"},
+{name:"Energias e Instalações Eléctricas",icon:"fa-bolt"},
+{name:"Técnico de Obras de Construção Civil",icon:"fa-helmet-safety"},
+{name:"Desenhador Projectista",icon:"fa-pencil-ruler"}
+];
+
+// === booksByCourse atualizado para links manualmente preenchíveis ===
+const booksByCourse = {
+  "Técnico em Tecnologias de Móveis": [
+    { title: "Física 12ª", author: "Manuel João Baptista", download: "../dados/livros/FISICA_12ª_CLASSE_DA_REFORMA_EDUCATIVA_115435.pdf", read: "../dados/livros/FISICA_12ª_CLASSE_DA_REFORMA_EDUCATIVA_115435.pdf" },
+    { title: "Moveis - Livro 2", author: "Autor 2", download: "", read: "" },
+    { title: "Moveis - Livro 3", author: "Autor 3", download: "", read: "" },
+    { title: "Moveis - Livro 4", author: "Autor 4", download: "", read: "" },
+    { title: "Moveis - Livro 5", author: "Autor 5", download: "", read: "" },
+    { title: "Moveis - Livro 6", author: "Autor 6", download: "", read: "" },
+    { title: "Moveis - Livro 7", author: "Autor 7", download: "", read: "" },
+    { title: "Moveis - Livro 8", author: "Autor 8", download: "", read: "" }
+  ],
+
+  "Gestão de Sistemas Informáticos": [
+    { title: "Física 12ª", author: "Samuel Lundoloki", download: "../dados/livros/FISICA_12ª_CLASSE_DA_REFORMA_EDUCATIVA_115435.pdf", read: "../dados/livros/FISICA_12ª_CLASSE_DA_REFORMA_EDUCATIVA_115435.pdf" },
+    { title: "Gestao - Livro 2", author: "Autor 2", download: "", read: "" },
+    { title: "Gestao - Livro 3", author: "Autor 3", download: "", read: "" },
+    { title: "Gestao - Livro 4", author: "Autor 4", download: "", read: "" },
+    { title: "Gestao - Livro 5", author: "Autor 5", download: "", read: "" },
+    { title: "Gestao - Livro 6", author: "Autor 6", download: "", read: "" },
+    { title: "Gestao - Livro 7", author: "Autor 7", download: "", read: "" },
+    { title: "Gestao - Livro 8", author: "Autor 8", download: "", read: "" }
+  ],
+
+  "Técnico de Informática": [
+    { title: "Redes", author: "Feliciano Bombo",download: "../dados/livros/Redes de computadores.pdf", read: "../dados/livros/Redes de computadores.pdf" },
+    { title: "Informatica - Livro 2", author: "Autor 2", download: "", read: "" },
+    { title: "Informatica - Livro 3", author: "Autor 3", download: "", read: "" },
+    { title: "Informatica - Livro 4", author: "Autor 4", download: "", read: "" },
+    { title: "Informatica - Livro 5", author: "Autor 5", download: "", read: "" },
+    { title: "Informatica - Livro 6", author: "Autor 6", download: "", read: "" },
+    { title: "Informatica - Livro 7", author: "Autor 7", download: "", read: "" },
+    { title: "Informatica - Livro 8", author: "Autor 8", download: "", read: "" }
+  ],
+
+  
+
+  "Frio e Climatização": [
+    { title: "Frio - Livro 1", author: "Autor 1", download: "", read: "" },
+    { title: "Frio - Livro 2", author: "Autor 2", download: "", read: "" },
+    { title: "Frio - Livro 3", author: "Autor 3", download: "", read: "" },
+    { title: "Frio - Livro 4", author: "Autor 4", download: "", read: "" },
+    { title: "Frio - Livro 5", author: "Autor 5", download: "", read: "" },
+    { title: "Frio - Livro 6", author: "Autor 6", download: "", read: "" },
+    { title: "Frio - Livro 7", author: "Autor 7", download: "", read: "" },
+    { title: "Frio - Livro 8", author: "Autor 8", download: "", read: "" }
+  ],
+
+  "Energias e Instalações Eléctricas": [
+    { title: "Eletricidade - Livro 1", author: "Autor 1", download: "", read: "" },
+    { title: "Eletricidade - Livro 2", author: "Autor 2", download: "", read: "" },
+    { title: "Eletricidade - Livro 3", author: "Autor 3", download: "", read: "" },
+    { title: "Eletricidade - Livro 4", author: "Autor 4", download: "", read: "" },
+    { title: "Eletricidade - Livro 5", author: "Autor 5", download: "", read: "" },
+    { title: "Eletricidade - Livro 6", author: "Autor 6", download: "", read: "" },
+    { title: "Eletricidade - Livro 7", author: "Autor 7", download: "", read: "" },
+    { title: "Eletricidade - Livro 8", author: "Autor 8", download: "", read: "" }
+  ],
+
+  "Técnico de Obras de Construção Civil": [
+    { title: "Construcao - Livro 1", author: "Autor 1", download: "", read: "" },
+    { title: "Construcao - Livro 2", author: "Autor 2", download: "", read: "" },
+    { title: "Construcao - Livro 3", author: "Autor 3", download: "", read: "" },
+    { title: "Construcao - Livro 4", author: "Autor 4", download: "", read: "" },
+    { title: "Construcao - Livro 5", author: "Autor 5", download: "", read: "" },
+    { title: "Construcao - Livro 6", author: "Autor 6", download: "", read: "" },
+    { title: "Construcao - Livro 7", author: "Autor 7", download: "", read: "" },
+    { title: "Construcao - Livro 8", author: "Autor 8", download: "", read: "" }
+  ],
+
+  "Desenhador Projectista": [
+    { title: "Desenho - Livro 1", author: "Autor 1", download: "", read: "" },
+    { title: "Desenho - Livro 2", author: "Autor 2", download: "", read: "" },
+    { title: "Desenho - Livro 3", author: "Autor 3", download: "", read: "" },
+    { title: "Desenho - Livro 4", author: "Autor 4", download: "", read: "" },
+    { title: "Desenho - Livro 5", author: "Autor 5", download: "", read: "" },
+    { title: "Desenho - Livro 6", author: "Autor 6", download: "", read: "" },
+    { title: "Desenho - Livro 7", author: "Autor 7", download: "", read: "" },
+    { title: "Desenho - Livro 8", author: "Autor 8", download: "", read: "" }
+  ]
+};
+
+const courseSection=document.getElementById("courseSection");
+const bookSection=document.getElementById("bookSection");
+const bookGrid=document.getElementById("bookGrid");
+const searchBox=document.getElementById("searchBox");
+const searchInput=document.getElementById("searchInput");
+
+courses.forEach(c=>{
+    const div=document.createElement("div");
+    div.className="course";
+    div.innerHTML=`<i class="fas ${c.icon}"></i><h3>${c.name}</h3>`;
+    div.onclick=()=>openCourse(c.name);
+    courseSection.appendChild(div);
+});
+
+function openCourse(name){
+    courseSection.style.display="none";
+    bookSection.style.display="block";
+    searchBox.style.display="block";
+    renderBooks(booksByCourse[name]);
+}
+
+function renderBooks(list){
+    bookGrid.innerHTML="";
+    list.forEach(b=>{
+        bookGrid.innerHTML+=`
+        <div class="book">
+            <h4>${b.title}</h4>
+            <p><strong>Autor:</strong> ${b.author}</p>
+            <a href="${b.download}"  download = "${b.download}">Baixar</a>
+            <a href="${b.read}" target="_blank">Ler</a>
+        </div>`;
+    });
+}
+
+searchInput.addEventListener("input",()=>{
+    const v=searchInput.value.toLowerCase();
+    const livros=Object.values(booksByCourse).flat();
+    const filtrados=livros.filter(b=>b.title.toLowerCase().includes(v)||b.author.toLowerCase().includes(v));
+    renderBooks(filtrados);
+});
+</script>
+
+
+
+        
+    </main>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-login">
+            <button class="modal-close">&times;</button>
+            
+            <div class="login-container">
+                <h1>ÁREA RESTRITA</h1>
+                <p class="login-subtitle">Selecione sua categoria</p>
+                
+                <!-- Seleção de categoria -->
+                <div class="login-type-selection">
+                    <button class="type-btn active" data-type="estudante">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Estudante</span>
+                    </button>
+                    <button class="type-btn" data-type="coordenador">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Coordenador</span>
+                    </button>
+                </div>
+                
+                <!-- Formulário de login -->
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email ou ID do Estudante</label>
+                        <input type="text" id="email" name="email" placeholder="seu.email@ipikk.ao" required>
+                        <span id="email-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-input-group">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span id="senha-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-check">
+                            <input type="checkbox" id="lembrar">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+                
+                <!-- Mensagem de erro geral -->
+                <div id="login-error-message" class="general-error" style="display: none;"></div>
+                
+                <!-- Loading -->
+                <div id="login-loading" class="login-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Autenticando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-contact">
+                    <span><i class="fas fa-envelope"></i> *************</span>
+                    <span><i class="fas fa-phone"></i> +244 ***********</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IPIKK</h3>
+                    <p>Instituto Politécnico Industrial do Kilamba Kiaxi Nº 8056 "Nova Vida" - Formação técnica de excelência para o desenvolvimento de Angola.</p>
+                    <p><i class="fas fa-envelope"></i> ************</p>
+                    <p><i class="fas fa-phone"></i> +244 **********</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Oferta Formativa</h3>
+                    <ul>
+                        <li><a href="#">Construção Civil</a></li>
+                        <li><a href="#">Eletricidade Industrial</a></li>
+                        <li><a href="#">Mecânica Industrial</a></li>
+                        <li><a href="#">Informática</a></li>
+                        <li><a href="#">Tecnologias de Móveis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ligações Úteis</h3>
+                    <ul>
+                        <li><a href="#">Governo de Angola</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>IPIKK © 2025 - Todos Direitos Reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../script/responsividade.js"></script>
+    <script src="../script/script.js"></script>
+    
+
+    <script src="../script/login.js"></script>
+    <script src="../script/topo.js"></script>
+
+    <script>
+
+const livros = {
+    moveis:[
+        {nome:"Tecnologia da Madeira", pdf:"pdf/moveis/livro1.pdf"}
+    ],
+    gestao_sistemas:[
+        {nome:"Administração de Redes", pdf:"pdf/gestao_sistemas/livro1.pdf"}
+    ],
+    informatica:[
+        {nome:"Introdução à Informática", pdf:"pdf/informatica/livro1.pdf"},
+        {nome:"Programação Básica", pdf:"pdf/informatica/livro2.pdf"}
+    ],
+    frio:[
+        {nome:"Refrigeração e Climatização", pdf:"pdf/frio/livro1.pdf"}
+    ],
+    energias:[
+        {nome:"Instalações Eléctricas", pdf:"pdf/energias/livro1.pdf"}
+    ],
+    obras:[
+        {nome:"Materiais de Construção", pdf:"pdf/obras/livro1.pdf"}
+    ],
+    desenho:[
+        {nome:"Desenho Técnico", pdf:"pdf/desenho/livro1.pdf"}
+    ]
+};
+
+
+function abrirCurso(curso){
+    document.getElementById("telaCursos").classList.add("hidden");
+    document.getElementById("telaLivros").classList.remove("hidden");
+
+    const titulo = document.getElementById("tituloCurso");
+    titulo.innerText = "Livros do Curso";
+
+    const lista = document.getElementById("listaLivros");
+    lista.innerHTML = "";
+
+    livros[curso].forEach(livro=>{
+        lista.innerHTML += `
+            <div class="card">
+                <i class="fas fa-book"></i>
+                <p>${livro.nome}</p>
+                <a href="${livro.pdf}" target="_blank">Abrir PDF</a>
+            </div>
+        `;
+    });
+}
+
+
+function voltar(){
+    document.getElementById("telaLivros").classList.add("hidden");
+    document.getElementById("telaCursos").classList.remove("hidden");
+}
+</script>
+</body>
+</html>

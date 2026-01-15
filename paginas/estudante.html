@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Estudante - IPIKK</title>
+    <link rel="stylesheet" href="../estilos/style.css">
+    <link rel="stylesheet" href="../estilos/estudante.css">
+    <link rel="stylesheet" href="../estilos/notification.css">
+    <link rel="shortcut icon" href="../ipikk.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../ipikk.png" alt="IPIKK">
+            </a>
+        </div>
+        <div class="header-title">Painel do Estudante</div>
+        <div class="header-user">
+            <span id="user-name"></span>
+            <button id="logout-btn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="sidebar">
+            <nav class="menu-principal">
+                <a href="#perfil" class="menu-item active" data-section="perfil">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Meu Perfil</span>
+                </a>
+                <a href="#disciplinas" class="menu-item" data-section="disciplinas">
+                    <i class="fas fa-book"></i>
+                    <span>Disciplinas</span>
+                </a>
+                <a href="#horario" class="menu-item" data-section="horario">
+                    <i class="fas fa-clock"></i>
+                    <span>Horário</span>
+                </a>
+                <a href="#notas" class="menu-item" data-section="notas">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Notas e Desempenho</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="content-area">
+            <!-- Seção Perfil -->
+            <section id="perfil" class="section active">
+                <div class="section-header">
+                    <h2>Meu Perfil</h2>
+                </div>
+                
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profile-nome"></h3>
+                            <p id="profile-id"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-details">
+                        <div class="detail-group">
+                            <h4>Informações Acadêmicas</h4>
+                            <div class="details-grid">
+                                <div class="detail-item">
+                                    <span class="label">Curso:</span>
+                                    <span id="profile-curso" class="value"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Turma:</span>
+                                    <span id="profile-turma" class="value"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Classe:</span>
+                                    <span id="profile-classe" class="value"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Ano:</span>
+                                    <span id="profile-ano" class="value"></span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Email:</span>
+                                    <span id="profile-email" class="value"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Disciplinas -->
+            <section id="disciplinas" class="section">
+                <div class="section-header">
+                    <h2>Minhas Disciplinas</h2>
+                    <p class="section-subtitle">Total de disciplinas inscritas</p>
+                </div>
+                
+                <div id="disciplinas-grid" class="disciplinas-grid">
+                    <!-- Preenchido por JavaScript -->
+                </div>
+            </section>
+
+            <!-- Seção Horário -->
+            <section id="horario" class="section">
+                <div class="section-header">
+                    <h2>Horário de Aulas</h2>
+                    <p class="section-subtitle">Seu calendário de aulas</p>
+                </div>
+                
+                <div id="horario-container" class="horario-container">
+                    <!-- Preenchido por JavaScript -->
+                </div>
+            </section>
+
+            <!-- Seção Notas -->
+            <section id="notas" class="section">
+                <div class="section-header">
+                    <h2>Minhas Notas</h2>
+                    <p class="section-subtitle">Acompanhe seu desempenho acadêmico por trimestre</p>
+                </div>
+                
+                <div class="notas-controls">
+                    <div class="disciplina-filter">
+                        <label for="filtro-disciplina">Filtrar Disciplina:</label>
+                        <select id="filtro-disciplina">
+                            <option value="">Todas as Disciplinas</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="notas-container" class="notas-container">
+                    <!-- Preenchido por JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../script/notification.js"></script>
+    <script src="../script/estudante.js"></script>
+</body>
+</html>

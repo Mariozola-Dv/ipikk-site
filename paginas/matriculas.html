@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Académico | Sistema de Matrícula</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0a2540;
+  --accent:#2563eb;
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --success:#16a34a;
+  --danger:#dc2626;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(120deg,#0a2540,#1e3a8a);
+  color:white;
+  min-height:100vh;
+  padding:80px;
+  position:relative;
+}
+
+header a{
+  position:absolute;
+  top:30px;
+  left:40px;
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.hero h1{font-size:54px;font-weight:800}
+.hero p{max-width:700px;font-size:18px;margin:25px 0}
+
+.hero button{
+  padding:16px 42px;
+  font-size:16px;
+  border:none;
+  border-radius:6px;
+  background:white;
+  color:var(--primary);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ===== SECTION ===== */
+.section{
+  max-width:1200px;
+  margin:80px auto;
+  background:var(--card);
+  padding:60px;
+  border-radius:14px;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);
+}
+
+.hidden{display:none}
+
+/* ===== STEPS ===== */
+.steps{
+  display:flex;
+  gap:30px;
+  margin-bottom:40px;
+}
+
+.step{color:var(--muted)}
+.step.active{color:var(--primary);font-weight:700}
+
+/* ===== PROGRESS ===== */
+.progress{
+  height:8px;
+  background:#e5e7eb;
+  border-radius:10px;
+  overflow:hidden;
+  margin:30px 0;
+}
+
+.progress span{
+  height:100%;
+  width:0%;
+  background:var(--accent);
+  display:block;
+  transition:.3s;
+}
+
+/* ===== TEST ===== */
+.test-box{
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  padding:40px;
+  border-radius:10px;
+}
+
+input,select{
+  width:100%;
+  padding:14px;
+  margin-bottom:18px;
+  border-radius:6px;
+  border:1px solid #cbd5f5;
+}
+
+button.primary{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:14px 32px;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ===== GRID ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  margin-bottom: 20px;
+}
+
+.req{
+  border:1px solid #e5e7eb;
+  padding:25px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="../index.html">← Portal Institucional</a>
+  <div class="hero">
+    <h1>Portal Académico de Matrícula</h1>
+    <p>A aprovação na avaliação diagnóstica é obrigatória para prosseguir.</p>
+    <button onclick="iniciar()">Iniciar Processo</button>
+  </div>
+</header>
+
+<!-- TESTE -->
+<section id="teste" class="section hidden">
+  <div class="steps">
+    <div class="step active">Avaliação</div>
+    <div class="step">Documentos</div>
+    <div class="step">Matrícula</div>
+  </div>
+
+  <h2>Avaliação Diagnóstica</h2>
+  <div class="progress"><span id="bar"></span></div>
+
+  <div class="test-box">
+    <p id="pergunta"></p>
+    <input type="text" id="resposta" placeholder="Digite a resposta">
+    <button class="primary" onclick="proxima()">Submeter</button>
+  </div>
+</section>
+
+<!-- DOCUMENTOS -->
+<section id="documentos" class="section hidden">
+  <div class="steps">
+    <div class="step">Avaliação</div>
+    <div class="step active">Documentos</div>
+    <div class="step">Matrícula</div>
+  </div>
+
+  <h2>Documentos Necessários</h2>
+
+  <div class="grid">
+    <div class="req">Bilhete de Identidade</div>
+    <div class="req">Certificado ou Declaração</div>
+    <div class="req">Fotografia tipo passe</div>
+  </div>
+
+  <button class="primary" onclick="abrirFormulario()">Continuar</button>
+</section>
+
+<!-- MATRÍCULA -->
+<section id="matricula" class="section hidden">
+  <div class="steps">
+    <div class="step">Avaliação</div>
+    <div class="step">Documentos</div>
+    <div class="step active">Matrícula</div>
+  </div>
+
+  <h2>Formulário de Matrícula</h2>
+
+ <form onsubmit="enviar(event)">
+
+    <div class="grid">
+      <input id="primeiroNome" placeholder="Primeiro nome" required>
+      <input id="ultimoNome" placeholder="Segundo nome" required>
+      <input placeholder="Outros nomes">
+      <input placeholder="Nome do pai" required>
+      <input placeholder="Nome da mãe" required>
+      <input id="telefone" placeholder="Telefone" required>
+      <input id="email" type="email" placeholder="Email" required>
+      <input type="date" required>
+      <input placeholder="Número do BI" required>
+
+      <label>Curso </label>
+      <select id="curso" required>
+        <option value="">Selecione o curso</option>
+        <option value="Direito">Direito</option>
+        <option value="Informática">Informática</option>
+        <option value="Contabilidade">Contabilidade</option>
+        <option value="Gestão">Gestão</option>
+      </select>
+
+    </div>
+
+    <h3>Upload de Documentos</h3>
+    <input type="file" required>
+    <input type="file" required>
+    <input type="file" required>
+
+    <button class="primary">Finalizar Matrícula</button>
+    <p id="msgFinal"></p>
+  </form>
+</section>
+
+<script>
+  const perguntas = [
+  {
+    p: "Um carro desloca-se com velocidade constante de 10 m/s durante 6 segundos. Qual é o espaço percorrido por esse carro (em metros)?",
+    r: 60
+  },
+   {
+    p: "Um carro desloca-se com velocidade constante de 10 m/s durante 6 segundos. Qual é o espaço percorrido por esse carro (em metros)?",
+    r: 60
+  },
+  {
+    p: "Um corpo parte do repouso e sofre uma aceleração constante de 4 m/s² durante 3 segundos. Qual é a velocidade final atingida (em m/s)?",
+    r: 12
+  },
+  {
+    p: "Resolva a equação do primeiro grau: 3x + 9 = 0. Qual é o valor de x?",
+    r: -3
+  },
+  {
+    p: "Resolva a equação do segundo grau: x² − 16 = 0. Considere apenas a raiz positiva.",
+    r: 4
+  },
+  {
+    p: "Um corpo de massa 3 kg é submetido a uma força de 12 N. Qual é o valor da aceleração produzida (em m/s²)?",
+    r: 4
+  },
+  {
+    p: "Um estudante percorre uma distância de 144 metros em linha reta. Sabendo que ele divide essa distância igualmente em 12 partes, quantos metros mede cada parte?",
+    r: 12
+  },
+  {
+    p: "Calcule o valor da expressão matemática: 18 × 7.",
+    r: 126
+  },
+  {
+    p: "Resolva a equação do segundo grau: x² − 25 = 0. Considere apenas a raiz positiva.",
+    r: 5
+  },
+  {
+    p: "Um móvel percorre um espaço de 120 metros em 6 segundos. Qual é a sua velocidade média (em m/s)?",
+    r: 20
+  },
+  {
+    p: "Determine o valor de x na equação: 2x² − 8 = 0, considerando apenas a raiz positiva.",
+    r: 2
+  },
+  {
+    p: "Calcule o resultado da divisão: 144 ÷ 12.",
+    r: 12
+  }
+];
+let i=0,acertos=0,percentagem=0;
+
+
+function iniciar(){
+  embaralharPerguntas();
+  teste.classList.remove("hidden");
+  teste.scrollIntoView({behavior:"smooth"});
+  carregar();
+}
+function embaralharPerguntas(){
+  for(let i = perguntas.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [perguntas[i], perguntas[j]] = [perguntas[j], perguntas[i]];
+  }
+}
+
+
+function carregar(){
+  pergunta.textContent=perguntas[i].p;
+  resposta.value="";
+  bar.style.width=(i/perguntas.length*100)+"%";
+  bar.style.background="var(--accent)";
+}
+
+function proxima(){
+  if(+resposta.value===perguntas[i].r){
+    acertos++;
+    bar.style.background="var(--success)";
+  }else{
+    bar.style.background="var(--danger)";
+  }
+  function mostrarResultadoFinal(){
+  percentagem = Math.round((acertos / perguntas.length) * 100);
+
+  let mensagem = `
+    <strong>Resultado da Avaliação</strong><br>
+    Acertos: ${acertos} de ${perguntas.length}<br>
+    Percentagem: ${percentagem}%
+  `;
+
+  if(percentagem >= 70){
+    mensagem += `<br><span style="color:green">✔ Aprovado</span>`;
+  }else{
+    mensagem += `<br><span style="color:red">✖ Reprovado</span>`;
+  }
+
+  const caixa = document.createElement("div");
+  caixa.style.marginTop = "20px";
+  caixa.style.padding = "15px";
+  caixa.style.border = "1px solid #e5e7eb";
+  caixa.style.borderRadius = "6px";
+  caixa.style.background = "#f9fafb";
+  caixa.innerHTML = mensagem;
+
+  document.querySelector(".test-box").appendChild(caixa);
+  
+}
+
+
+  setTimeout(()=>{
+    bar.style.background="var(--accent)";
+    i++;
+    if(i<perguntas.length) carregar();
+    else{
+      mostrarResultadoFinal();
+
+      if(percentagem >= 70){
+      documentos.classList.remove("hidden");
+      documentos.scrollIntoView({behavior:"smooth"});
+      }else{
+      setTimeout(()=>{
+        i=0;
+        acertos=0;
+        carregar();
+      },3000);
+      }
+
+    }
+  },400);
+}
+
+function abrirFormulario(){
+  matricula.classList.remove("hidden");
+  matricula.scrollIntoView({behavior:"smooth"});
+}
+
+function enviar(e){
+  e.preventDefault();
+
+  //  Buscar lista existente
+  let alunos = JSON.parse(localStorage.getItem("alunos")) || [];
+
+  //  Criar aluno
+  const aluno = {
+    primeiroNome: document.getElementById("primeiroNome").value,
+    ultimoNome: document.getElementById("ultimoNome").value,
+    telefone: document.getElementById("telefone").value,
+    email: document.getElementById("email").value,
+    curso: document.getElementById("curso").value,
+    percentagem: percentagem, // vem do teste
+    dataCadastro: new Date().toLocaleDateString()
+  };
+
+  //  Guardar
+  alunos.push(aluno);
+  localStorage.setItem("alunos", JSON.stringify(alunos));
+
+  //  Mensagem
+  
+  const msg = document.getElementById("msgFinal");
+  msg.style.color = "green";
+  msg.style.fontWeight = "600";
+  msg.textContent = "✔ Matrícula realizada com sucesso!";
+}
+
+</script>
+
+</body>
+</html>

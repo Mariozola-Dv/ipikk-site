@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Electricidade</title>
+<link rel="shortcut icon" href="../icones/ele.ico" type="image/x-icon">
+
+<style>
+:root{
+  --accent:#051594;
+  --txt:#fff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html,body{
+  height:100%;
+  font-family:Inter,Arial;
+  color:var(--txt);
+  overflow-x:hidden;
+}
+
+body{
+  background:url("../img/Electrecista.jpg") center/cover no-repeat fixed;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url('../img/WhatsApp Image 2025-11-23 at 11.20.59 AM.jpeg') center/cover no-repeat;
+  filter:brightness(.6);
+  z-index:-3;
+}
+
+#particles{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+}
+
+header{
+  position:fixed;
+  inset:0 0 auto 0;
+  height:100px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  background:#5a59596d;
+  backdrop-filter:blur(6px);
+  z-index:30;
+}
+
+header .logo{
+  font-size:25px;
+  font-weight:700;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+nav a{
+  color:var(--txt);
+  text-decoration:none;
+  padding:8px 12px;
+  font-weight:600;
+}
+
+.nav-toggle{
+  display:none;
+  flex-direction:column;
+  cursor:pointer;
+  gap:5px;
+}
+
+.nav-toggle span{
+  width:25px;
+  height:3px;
+  background:white;
+  display:block;
+}
+
+.btn-restrita{
+  background:var(--accent);
+  padding:8px 14px;
+  border-radius:8px;
+}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding-top:120px;
+  padding-left:20px;
+  padding-right:20px;
+}
+
+h1{font-size:50px;font-weight:800;}
+
+.sub-hero{margin:12px 0 22px;opacity:.9;}
+
+.btn-group{
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn,.btn-outline{
+  padding:10px 22px;
+  border-radius:8px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+#typing::after {
+  content: "|";
+  margin-left: 3px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.btn{background:var(--accent);color:#fff;}
+
+.btn-outline{
+  border:2px solid #878686;
+  color:#051594;
+  background:transparent;
+}
+
+main{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+.section{
+  max-width:1000px;
+  padding:25px 50px;
+  display:none;
+  border-radius:12px;
+  background:#5b6df7c8;
+}
+
+.section.active{display:block;}
+
+.titulo{
+  text-align:center;
+  margin-bottom:16px;
+  font-size:32px;
+}
+
+.lista{margin-left:20px;line-height:1.7;}
+
+footer{
+  text-align:center;
+  padding:25px;
+  opacity:.7;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width:1024px){
+  h1{font-size:40px;}
+  .titulo{font-size:28px;}
+  .section{padding:20px 30px;}
+}
+
+@media (max-width:768px){
+  header{flex-direction:row;justify-content:space-between;height:auto;padding:15px;}
+  nav{
+    position:fixed;
+    top:100px;
+    right:-250px;
+    flex-direction:column;
+    gap:15px;
+    background:#5a59596d;
+    width:200px;
+    padding:15px;
+    height:calc(100vh - 100px);
+    transition:right 0.3s ease;
+    z-index:29;
+  }
+  nav.active{right:0;}
+  .nav-toggle{display:flex;}
+  h1{font-size:36px;}
+  .sub-hero{font-size:16px;}
+  .btn-group{flex-direction:column;gap:12px;}
+  .section{padding:15px 20px;}
+}
+
+@media (max-width:480px){
+  h1{font-size:28px;}
+  .titulo{font-size:24px;}
+  .sub-hero{font-size:14px;}
+  nav a{padding:6px 8px;font-size:14px;}
+  .btn,.btn-outline{padding:8px 16px;font-size:14px;}
+  .section{padding:10px 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <div class="logo">Electricidade</div>
+  <div class="nav-toggle" id="navToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <nav id="navMenu">
+    <a href="../index.html">Início</a>
+    <a href="#sobre" data-target="sobre">Sobre</a>
+    <a href="#disciplinas" data-target="disciplinas">Disciplinas</a>
+    <a href="#atuacao" data-target="atuacao">Atuação</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <h1><span id="typing"></span></h1>
+    <p class="sub-hero">Formação completa em Electricidade e Electrónica.</p>
+    <div class="btn-group"></div>
+  </div>
+</section>
+
+<section id="sobre" class="section active">
+  <h2 class="titulo">Sobre o Curso</h2>
+  <p>Trata-se de um curso existente desde a inauguração deste estabelecimento de ensino, com a finalidade de formar alunos com vista a dar respostas às solicitações colocadas pelas tecnologias das instalações de energia eléctrica, capacidade de acompanhamento do processo produtivo ou transformador da energia eléctrica e intervir na reparação e manutenção dos equipamentos e instalações de energia eléctrica.</p>
+</section>
+
+<section id="disciplinas" class="section">
+  <h2 class="titulo">Disciplinas</h2>
+  <ul class="lista">
+    <li>Fundações e Estruturas</li>
+    <li>Electricidade</li>
+    <li>Medições e Orçamentos</li>
+    <li>Normas de segurança</li>
+  </ul>
+</section>
+
+<section id="atuacao" class="section">
+  <h2 class="titulo">Mercado de Trabalho</h2>
+  <ul class="lista">
+    <li>Instalação de cabos e outros</li>
+    <li>Projetos da END e outros trabalhos públicos</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>© 2025 - Electricidade</footer>
+
+<script>
+// navegação interna
+document.querySelectorAll('[data-target]').forEach(a=>{
+  a.onclick=e=>{
+    e.preventDefault();
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(a.dataset.target).classList.add('active');
+    document.getElementById(a.dataset.target).scrollIntoView({behavior:'smooth'});
+
+    // fecha menu em mobile
+    if(navMenu.classList.contains("active")) navMenu.classList.remove("active");
+  }
+});
+
+// MENU HAMBURGUER
+const navToggle = document.getElementById("navToggle");
+const navMenu = document.getElementById("navMenu");
+navToggle.onclick = () => navMenu.classList.toggle("active");
+
+// typing
+
+const text = "Electricidade";
+const el = document.getElementById("typing");
+
+let i = 0;
+let del = false;
+
+const startDelay = 2000;     // delay inicial
+const endDelay = 1500;       // pausa no fim do texto
+const restartDelay = 1500;  // pausa antes de reescrever
+
+function type() {
+  el.textContent = text.slice(0, i);
+
+  if (!del && i < text.length) {
+    // escrevendo
+    i++;
+    setTimeout(type, 110);
+    return;
+  }
+
+  if (!del && i === text.length) {
+    // terminou de escrever → pausa
+    setTimeout(() => del = true, endDelay);
+    setTimeout(type, endDelay);
+    return;
+  }
+
+  if (del && i > 0) {
+    // apagando
+    i--;
+    setTimeout(type, 60);
+    return;
+  }
+
+  if (del && i === 0) {
+    // terminou de apagar → pausa → volta a escrever
+    del = false;
+    setTimeout(type, restartDelay);
+    return;
+  }
+}
+
+// inicia após delay inicial
+setTimeout(type, startDelay);
+
+// particles
+const canvas=document.getElementById("particles"),ctx=canvas.getContext("2d");
+let w,h,p=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;}
+resize();window.onresize=resize;
+class P{
+  constructor(){this.x=Math.random()*w;this.y=Math.random()*h;this.vx=(Math.random()-.5)*3;this.vy=(Math.random()-.5)*3;this.r=2;}
+  move(){this.x+=this.vx;this.y+=this.vy;if(this.x<0)this.x=w;if(this.x>w)this.x=0;if(this.y<0)this.y=h;if(this.y>h)this.y=0;}
+}
+for(let i=0;i<80;i++)p.push(new P());
+(function draw(){
+  ctx.clearRect(0,0,w,h);
+  p.forEach((a,i)=>{
+    a.move();
+    ctx.beginPath();
+    ctx.arc(a.x,a.y,a.r,0,Math.PI*2);
+    ctx.fillStyle="#051594";
+    ctx.fill();
+    for(let j=i+1;j<p.length;j++){
+      let b=p[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){
+        ctx.strokeStyle="#ffffff22";
+        ctx.beginPath();
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+        ctx.stroke();
+      }
+    }
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

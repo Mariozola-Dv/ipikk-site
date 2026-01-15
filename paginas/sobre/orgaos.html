@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPIIK-NV</title>
+
+    <!-- Links que sustentam o index do site -->
+    <link rel="stylesheet" href="../../estilos/style.css">
+    <link rel="shortcut icon" href="../../ipikk.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <!-- Links para o sistema de login -->
+    <link rel="stylesheet" href="../../estilos/login.css">
+    
+
+    <!-- Links para Sobre / capacidade e infraestrutura -->
+    <style>
+        header{
+            background-color: white;
+        }
+        header .nav-menu a{
+            color: black;
+        }
+        body{
+            background-image: none;
+        }
+ :root{
+    --primary:#2563eb;
+    --primary-dark:#1e40af;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --radius:18px;
+    --shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ===== ÁREA PRINCIPAL ===== */
+.directivos{
+    max-width:1400px;
+    margin:auto;
+    padding:70px 20px;
+}
+
+.directivos h1{
+    text-align:center;
+    font-size:2.6rem;
+    margin-bottom:12px;
+}
+
+.directivos p{
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:60px;
+}
+
+/* ===== SEÇÃO ===== */
+.section{
+    margin-bottom:80px;
+}
+
+.section-title{
+    font-size:1.7rem;
+    font-weight:600;
+    margin-bottom:30px;
+    border-left:7px solid var(--primary);
+    padding-left:18px;
+}
+
+/* ===== GRID ===== */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    transition:.35s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* ===== IMAGEM (PADRÃO) ===== */
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+/* ===== CONTEÚDO ===== */
+.card-content{
+    padding:22px;
+    text-align:center;
+}
+
+.card-content h3{
+    font-size:1.2rem;
+    font-weight:600;
+    margin-bottom: 10px;
+}
+
+.card-content span{
+    font-size:.95rem;
+    color:var(--muted);
+}
+
+/* ===== DIRETOR ===== */
+.director-wrap{
+    display:flex;
+    justify-content:center;
+}
+
+.director-card{
+    border: 1px solid #1e3a8a;
+    color: var(--text);
+    border-radius:30px;
+    box-shadow:0 25px 60px rgba(0,0,0,.2);
+    display:flex;
+    align-items:center;
+    gap:40px;
+    padding:55px 65px;
+    max-width:950px;
+    width:100%;
+}
+
+.director-card img{
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid #fff;
+}
+
+.director-info h2{
+    font-size:2.3rem;
+    margin-bottom:10px;
+}
+
+.director-info span{
+    font-size:1.1rem;
+    opacity:.9;
+}
+/* ===== SUBDIRETORES (CARDS MAIS ESTREITOS) ===== */
+.subdirectors-grid{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.subdirectors-grid .card{
+    max-width:500px;
+    width:100%;
+}
+
+
+/* ===== RESPONSIVO ===== */
+@media(max-width:768px){
+    .director-card{
+        flex-direction:column;
+        text-align:center;
+        padding:40px;
+    }
+
+    .director-card img{
+        width:200px;
+        height:200px;
+    }
+}
+    #sobre{
+            background-color: white;
+            margin-top: 120px;
+            margin-bottom: 50px;
+        }
+
+        .sobre {
+            margin-top: 120px;
+            text-align: center;
+            /*background: linear-gradient(180deg, #7abdeb 0%, #1e3a8a     100%);*/
+            animation: fadeDown 1s ease forwards;
+            opacity: 0;
+            height: 400px;
+            background-image: url(../../img/escola_ipikk.png);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            border-top: 5px solid #1e3a8a;
+        }
+
+        .sobre h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+        }
+
+        #teste{
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 100%;
+            height: 100%;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeDown {
+            0% {opacity: 0; transform: translateY(-40px);}100% {opacity:1; transform: translateY(0);}
+        }
+
+        @media (max-width: 1024px) {
+    .sobre{
+        margin-top: 105px;
+        height: 200px;
+    }.sobre h1{
+        font-size: 30px;
+    }}
+    </style>
+    
+
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="../../ipikk.png" alt="">
+        </div>
+        <div class="mobile-menu">☰</div>
+        <div class="nav">
+            <ul class="nav-menu" type="none">
+                 <a href="../../index.html">
+                     <li onclick="scrollToSection('../inicio')" > <a href="../../index.html" class="has-underline">Início</a></li>
+                 </a>
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" onclick="scrollToSection('cursos-tecnicos')">Oferta Formativa</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="#">Construção Civil</a>
+        
+                            <ul class="submenu2" class="cc">
+                                <li><a href="../../cursos/construcao_civil.html">Técnicas De Obras De Construção Civil</a></li>
+                                <li><a href="../../cursos/desenhador_projetista.html">Desenhador Projectista</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Eletricidade</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="../../cursos/electricidade.html">Energia E Instalações elétricas</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Mecânica</a>
+        
+                            <ul class="submenu2" class="fc">
+                                <li><a href="../../cursos/frio_climatizacao.html">Frio E Climatização</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Informática</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="../../cursos/gsi.html">Gestão De Sistemas Informáticos</a></li>
+                                <li><a href="../../cursos/informatica.html">Técnico De Informática</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="#">Tecnologias de Móveis</a>
+        
+                            <ul class="submenu2" class="tm">
+                                <li><a href="../../cursos/tecnico_moveis.html">Técnico Em Tecnologia De Móveis</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="dropdown" >
+                    <a href="#" class="has-underline" class="nav-link" >Sobre</a>
+        
+                    <ul class="submenu">
+                        <li class="dropdown-sub">
+                            <a href="sobre.html" class="nav-link">Quem Somos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Institucional</a>
+        
+                            <ul class="submenu2" class="el">
+                                <li><a href="director.html">Perfil do director</a></li>
+                                <li><a href="orgaos.html">Orgãos Directivos</a></li>
+                                <li><a href="ex-director.html">Ex-Director</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="normativos.html">Normativos</a>
+                        </li>
+                        <li class="dropdown-sub">
+                            <a href="#">Alumni</a>
+        
+                            <ul class="submenu2" class="inf">
+                                <li><a href="percurso.html">Percurso</a></li>
+                                <li><a href="galeria_alumni.html">Galeria de Alumni</a></li>
+                            </ul>
+                        </li>
+        
+                        <li class="dropdown-sub">
+                            <a href="escolas_filiadas.html">Escolas Filiadas</a>
+                        </li>
+                    </ul>
+                </li>
+                
+                    <li onclick="scrollToSection('noticias')" ><a href="../noticia.html" class="has-underline">Notícias</a></li>
+                <li ><a href="../galeria.html" class="has-underline"  class="nav-link">Galerias</a></li>
+                <li ><a href="../bibloteca.html" class="has-underline"  class="nav-link">Biblioteca</a></li>
+                    <li onclick="scrollToSection('contato')" ><a href="../../index.html#contato" class="has-underline">Contactos</a></li>
+            </ul>
+            <div class="bot"><a href="#" class="area-restrita" id="open-login">ÁREA RESTRITA</a></div>
+        </div>
+    </header>
+
+    <!-- Botão que leva ao topo -->
+    <div id="topo"><i>&#9650;</i></div>
+
+    <main>
+        <div class="sobre">
+            <div id="teste"><h1>Órgãos Directivos</h1></div>
+        </div>
+    <section class="directivos">
+    <!-- DIRETOR -->
+    <div class="section">
+        <div class="section-title">Director Principal</div>
+        <div class="director-wrap">
+            <div class="director-card">
+                <img src="../../img/sobre/direc.PNG" alt="Diretor">
+                <div class="director-info">
+                    <h2>Ferreira Manuel Fragoso</h2>
+                    <span>Director Geral da Instituição</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBDIRETORES -->
+    <div class="section">
+    <div class="section-title">Subdirectores</div>
+    <div class="subdirectors-grid">
+        <div class="card">
+            <img src="../../img/sobre/direc.PNG">
+            <div class="card-content">
+                <h3>Carlo A. T.Brito da Silva</h3>
+                <span>Subdirector Pedagógico</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="../../img/sobre/direc.PNG">
+            <div class="card-content">
+                <h3>Carlota M. da Silva António</h3>
+                <span>Subdirector Administrativo</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- COORDENADORES DE CURSO -->
+    <div class="section">
+        <div class="section-title">Coordenadores de Curso</div>
+        <div class="grid">
+            
+
+            <div class="card">
+                <img src="../../img/sobre/direc.PNG">
+                <div class="card-content"><h3>Manuel Domingos Simão</h3>
+                    <span>Coordenador(a) do Curso de Energia e Instalações Eléctricas</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Gilberto Jorge Oleque da Conceição</h3><span>Coordenador(a) do Curso de Mecânica e Frio</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Ivet flora Saluvo Nunes</h3><span>Coordenador(a) de Gestão de Sistemas Informáticos</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Diassilua Paulo</h3><span>Coordenador(a) de Técnico de Informática</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>António Domingos Muxinda</h3><span>Coordenador(a) do Curso de Construção Civil</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Silson Simão Oliveira Borges</h3><span>Coordenador(a) do Curso de Tecnologias de Móveis</span></div></div>
+        </div>
+
+
+
+
+    </div>
+
+    <!-- COORDENADORES DE DISCIPLINA -->
+    <div class="section">
+        <div class="section-title">Coordenadores de Disciplina</div>
+        <div class="grid">
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Celina de Marcos Domingos</h3><span>Coodenador(a) da Disciplina de Língua Portuguesa</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Edson Baptista de Sousa Massukina</h3><span>Coodenador(a) da Disciplina de Língua Inglesa</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Isabel António José Mendes Chitangueleca</h3><span>Coodenador(a) da Disciplina de Matemática</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Manuel André da Costa Canguezeze</h3><span>Coodenador(a) da Disciplina de Desenho Técnico</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Manuel Baptista João</h3><span>Coodenador(a) da Disciplina de Física</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Julieta Elisa André Panzo Tchitungo</h3><span>Coodenador(a) da Disciplina de Empreendedoriismo</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Joana José Arlindo Francisco</h3><span>Coodenador(a) da Disciplina de FAI</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Guilherme Francisco Quileba</h3><span>Coodenador(a) da Disciplina de Química</span></div></div>
+        </div>
+    </div>
+
+
+    <!-- CHEFES DE ÁREA -->
+    <div class="section">
+        <div class="section-title">Chefes de Área</div>
+        <div class="grid">
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Ivo Miguel da Rocha Gama</h3><span>Chefe da Área do Património</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Maria João Domingos Manuel</h3><span>Chefe de Secretária Pedagógica</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Pedro João António</h3><span>Chefe de Equipa de Segurança</span></div></div>
+        </div>
+    </div>
+    
+
+
+
+
+    <!-- OUTROS -->
+    <div class="section">
+        <div class="section-title">Outros Coordenadores</div>
+        <div class="grid">
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>António Pedro Pinto</h3><span>Coordenador(a) do Turno da Tarde</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Hélder Santos Segunda Gonçalo</h3><span>Coordenador(a) do GIVA</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Amélia Justino N. Bartolomeu</h3><span>Coordenador(a) do Turno da Manhã</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Hélder André Pascoal Félix</h3><span>Coordenador(a) da Comissão Disciplinar</span></div></div>
+            <div class="card"><img src="../../img/sobre/direc.PNG"><div class="card-content"><h3>Esperança da Silva Ambrósio Serafim</h3><span>Coordenador(a) do Acção Social</span></div></div>
+        </div>
+    </div>
+
+</section>
+
+        
+        
+    </main>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-login">
+            <button class="modal-close">&times;</button>
+            
+            <div class="login-container">
+                <h1>ÁREA RESTRITA</h1>
+                <p class="login-subtitle">Selecione sua categoria</p>
+                
+                <!-- Seleção de categoria -->
+                <div class="login-type-selection">
+                    <button class="type-btn active" data-type="estudante">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Estudante</span>
+                    </button>
+                    <button class="type-btn" data-type="coordenador">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Coordenador</span>
+                    </button>
+                </div>
+                
+                <!-- Formulário de login -->
+                <form id="login-form" class="login-form">
+                    <div class="form-group">
+                        <label for="email">Email ou ID do Estudante</label>
+                        <input type="text" id="email" name="email" placeholder="seu.email@ipikk.ao" required>
+                        <span id="email-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha">Senha</label>
+                        <div class="password-input-group">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span id="senha-error" class="error-message"></span>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-check">
+                            <input type="checkbox" id="lembrar">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+                
+                <!-- Mensagem de erro geral -->
+                <div id="login-error-message" class="general-error" style="display: none;"></div>
+                
+                <!-- Loading -->
+                <div id="login-loading" class="login-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Autenticando...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="header-top">
+            <div class="container header-top-content">
+                <div class="header-top-contact">
+                    <span><i class="fas fa-envelope"></i> *************</span>
+                    <span><i class="fas fa-phone"></i> +244 ***********</span>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IPIKK</h3>
+                    <p>Instituto Politécnico Industrial do Kilamba Kiaxi Nº 8056 "Nova Vida" - Formação técnica de excelência para o desenvolvimento de Angola.</p>
+                    <p><i class="fas fa-envelope"></i> ************</p>
+                    <p><i class="fas fa-phone"></i> +244 **********</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#noticias">Notícias</a></li>
+                        <li><a href="#contactos">Contactos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Oferta Formativa</h3>
+                    <ul>
+                        <li><a href="#">Construção Civil</a></li>
+                        <li><a href="#">Eletricidade Industrial</a></li>
+                        <li><a href="#">Mecânica Industrial</a></li>
+                        <li><a href="#">Informática</a></li>
+                        <li><a href="#">Tecnologias de Móveis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ligações Úteis</h3>
+                    <ul>
+                        <li><a href="#">Governo de Angola</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>IPIKK © 2025 - Todos Direitos Reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="../../script/responsividade.js"></script>
+    <script src="../../script/script.js"></script>
+    
+
+    <script src="../../script/login.js"></script>
+    <script src="../../script/topo.js"></script>
+</body>
+</html>

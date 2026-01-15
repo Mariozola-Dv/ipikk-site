@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Painel Académico | Alunos Matriculados</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0a2540;
+  --secondary:#1f3c88;
+  --accent:#2563eb;
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --border:#e5e7eb;
+  --success:#16a34a;
+  --danger:#dc2626;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Inter',Arial,sans-serif;
+  background:var(--bg);
+  color:#0f172a;
+}
+
+/* ===== LOGIN ===== */
+#loginBox{
+  max-width:420px;
+  margin:120px auto;
+  background:var(--card);
+  padding:35px;
+  border-radius:16px;
+  box-shadow:0 30px 80px rgba(0,0,0,.15);
+}
+
+#loginBox h2{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+#loginBox input{
+  width:100%;
+  padding:14px;
+  margin-bottom:15px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  font-size:15px;
+}
+
+#loginBox button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  font-weight:600;
+  background:linear-gradient(120deg,var(--primary),var(--secondary));
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== CONTAINER ===== */
+#sistema{
+  max-width:1300px;
+  margin:60px auto;
+  display:none;
+}
+
+#sistema h2{
+  font-size:34px;
+  font-weight:800;
+  margin-bottom:30px;
+}
+
+/* ===== TABLE CARD ===== */
+.table-card{
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 30px 90px rgba(0,0,0,.1);
+  overflow:hidden;
+}
+
+/* ===== TABLE ===== */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+thead{
+  background:linear-gradient(120deg,var(--primary),var(--secondary));
+  color:white;
+}
+
+th{
+  padding:18px;
+  text-align:left;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+td{
+  padding:18px;
+  border-bottom:1px solid var(--border);
+  font-size:15px;
+}
+
+tbody tr:hover{
+  background:#f8fafc;
+}
+
+/* ===== BADGE ===== */
+.badge{
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.badge-success{
+  background:#dcfce7;
+  color:var(--success);
+}
+
+/* ===== ACTIONS ===== */
+.actions{
+  display:flex;
+  gap:12px;
+}
+
+.actions button{
+  border:none;
+  border-radius:10px;
+  padding:10px 16px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.btn-editar{
+  background:#e0e7ff;
+  color:#1d4ed8;
+}
+
+.btn-apagar{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+/* ===== MODAL ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.modal-content{
+  background:var(--card);
+  padding:35px;
+  border-radius:18px;
+  width:100%;
+  max-width:460px;
+  box-shadow:0 30px 90px rgba(0,0,0,.2);
+  animation:pop .3s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(.9);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.modal-content h3{
+  margin-top:0;
+  margin-bottom:20px;
+}
+
+.modal-content input{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  margin-bottom:14px;
+}
+
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:12px;
+}
+
+.save{
+  background:var(--accent);
+  color:white;
+}
+
+.cancel{
+  background:#64748b;
+  color:white;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+
+  tr{
+    margin-bottom:25px;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+  }
+
+  td{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+
+  td::before{
+    content:attr(data-label);
+    font-weight:700;
+    color:var(--primary);
+  }
+}
+h2{
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginBox">
+  <h2>Área Administrativa</h2>
+  <input id="user" placeholder="Usuário">
+  <input id="pass" type="password" placeholder="Senha">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<div id="sistema">
+  <h2>Alunos Matriculados</h2>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Curso</th>
+          <th>Nota</th>
+          <th>Telefone</th>
+          <th>Email</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="lista"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Editar Aluno</h3>
+    <input id="editPrimeiro" placeholder="Primeiro Nome">
+    <input id="editUltimo" placeholder="Último Nome">
+    <input id="editCurso" placeholder="Curso">
+
+    <div class="modal-actions">
+      <button class="actions btn-editar save" onclick="salvarEdicao()">Salvar</button>
+      <button class="actions btn-apagar cancel" onclick="fecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const LOGIN_USER="admin",LOGIN_PASS="1234";
+const loginBox=document.getElementById("loginBox");
+const sistema=document.getElementById("sistema");
+const lista=document.getElementById("lista");
+const modal=document.getElementById("modal");
+
+const editPrimeiro=document.getElementById("editPrimeiro");
+const editUltimo=document.getElementById("editUltimo");
+const editCurso=document.getElementById("editCurso");
+
+let alunos=JSON.parse(localStorage.getItem("alunos"))||[];
+let editIndex=null;
+
+function login(){
+  if(user.value===LOGIN_USER&&pass.value===LOGIN_PASS){
+    loginBox.style.display="none";
+    sistema.style.display="block";
+    renderizar();
+  }else alert("Credenciais inválidas");
+}
+
+function renderizar(){
+  lista.innerHTML="";
+  alunos.forEach((a,i)=>{
+    lista.innerHTML+=`
+      <tr>
+        <td data-label="Nome">${a.primeiroNome} ${a.ultimoNome}</td>
+        <td data-label="Curso">${a.curso}</td>
+        <td data-label="Nota"><span class="badge badge-success">${a.percentagem}%</span></td>
+        <td data-label="Telefone">${a.telefone}</td>
+        <td data-label="Email">${a.email}</td>
+        <td data-label="Data">${a.dataCadastro}</td>
+        <td data-label="Ações">
+          <div class="actions">
+            <button class="btn-editar" onclick="abrirModal(${i})">Editar</button>
+            <button class="btn-apagar" onclick="apagar(${i})">Apagar</button>
+          </div>
+        </td>
+      </tr>`;
+  });
+}
+
+function apagar(i){
+  if(confirm("Deseja apagar este aluno?")){
+    alunos.splice(i,1);
+    localStorage.setItem("alunos",JSON.stringify(alunos));
+    renderizar();
+  }
+}
+
+function abrirModal(i){
+  editIndex=i;
+  editPrimeiro.value=alunos[i].primeiroNome;
+  editUltimo.value=alunos[i].ultimoNome;
+  editCurso.value=alunos[i].curso;
+  modal.style.display="flex";
+}
+
+function fecharModal(){
+  modal.style.display="none";
+}
+
+function salvarEdicao(){
+  alunos[editIndex].primeiroNome=editPrimeiro.value;
+  alunos[editIndex].ultimoNome=editUltimo.value;
+  alunos[editIndex].curso=editCurso.value;
+  localStorage.setItem("alunos",JSON.stringify(alunos));
+  fecharModal();
+  renderizar();
+}
+</script>
+
+</body>
+</html>

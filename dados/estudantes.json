@@ -1,0 +1,341 @@
+[
+  {
+    "id": "EST001",
+    "nome": "João Silva",
+    "email": "joao.silva@ipikk.ao",
+    "senha": "senha123",
+    "turma": "Inf10AM",
+    "ano": 1,
+    "classe": "10ª",
+    "curso": "Informática",
+    "disciplinas": [
+      {
+        "nome": "Português",
+        "professor": "Dr. Pedro",
+        "horario": "segunda 08:00-10:00",
+        "sala": "Sala 10"
+      },
+      {
+        "nome": "TLP",
+        "professor": "Eng. Ana",
+        "horario": "quarta 10:00-12:00",
+        "sala": "Sala 10"
+      },
+      {
+        "nome": "SEAC",
+        "professor": "Eng. Carlos",
+        "horario": "sexta 14:00-16:00",
+        "sala": "Lab 1"
+      }
+    ],
+    "notas": [
+      {
+        "disciplina": "Português",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 13.0,
+            "avaliacoesContinuas": [12.0, 13.0, 11.0],
+            "mediaAvaliacao": 12.0,
+            "mediaTrimestre": 12.5
+          },
+          {
+            "numero": 2,
+            "notaProva": 12.5,
+            "avaliacoesContinuas": [13.0, 12.0, 12.0],
+            "mediaAvaliacao": 12.33,
+            "mediaTrimestre": 12.42
+          },
+          {
+            "numero": 3,
+            "notaProva": 11.0,
+            "avaliacoesContinuas": [11.0, 10.0, 12.0],
+            "mediaAvaliacao": 11.0,
+            "mediaTrimestre": 11.0
+          }
+        ]
+        
+      },
+      {
+        "disciplina": "TLP",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 10.0,
+            "avaliacoesContinuas": [9.0, 10.0, 8.0],
+            "mediaAvaliacao": 9.0,
+            "mediaTrimestre": 9.5
+          },
+          {
+            "numero": 2,
+            "notaProva": 9.0,
+            "avaliacoesContinuas": [8.0, 9.0, 9.0],
+            "mediaAvaliacao": 8.67,
+            "mediaTrimestre": 8.84
+          },
+          {
+            "numero": 3,
+            "notaProva": 8.0,
+            "avaliacoesContinuas": [7.0, 8.0, 8.0],
+            "mediaAvaliacao": 7.67,
+            "mediaTrimestre": 7.84
+          }
+        ],
+        "mediaGeral": 18.7
+      },
+      {
+        "disciplina": "SEAC",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 16.0,
+            "avaliacoesContinuas": [15.0, 16.0, 14.0],
+            "mediaAvaliacao": 15.0,
+            "mediaTrimestre": 15.5
+          },
+          {
+            "numero": 2,
+            "notaProva": 14.0,
+            "avaliacoesContinuas": [14.0, 13.0, 12.0],
+            "mediaAvaliacao": 13.0,
+            "mediaTrimestre": 13.5
+          },
+          {
+            "numero": 3,
+            "notaProva": 12.0,
+            "avaliacoesContinuas": [13.0, 12.0, 11.0],
+            "mediaAvaliacao": 12.0,
+            "mediaTrimestre": 12.0
+          }
+        ],
+        "mediaGeral": 13.7
+      }
+    ]
+  },
+  {
+    "id": "EST002",
+    "nome": "Maria Santos",
+    "email": "maria.santos@ipikk.ao",
+    "senha": "senha123",
+    "turma": "B1",
+    "ano": 1,
+    "classe": "10ª",
+    "curso": "Eletricidade",
+    "disciplinas": [
+      {
+        "nome": "Eletrotécnica",
+        "professor": "Eng. Fernando",
+        "horario": "segunda 08:00-10:00",
+        "sala": "Lab 2"
+      },
+      {
+        "nome": "Fisica",
+        "professor": "Eng. Helena",
+        "horario": "quarta 14:00-16:00",
+        "sala": "Sala 13"
+      },
+      {
+        "nome": "Matematica",
+        "professor": "Dr. Júlio",
+        "horario": "sexta 10:00-12:00",
+        "sala": "Sala 13"
+      }
+    ],
+    "notas": [
+      {
+        "disciplina": "Eletrotécnica",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 16.0,
+            "avaliacoesContinuas": [15.0, 16.0, 14.0],
+            "mediaAvaliacao": 15.0,
+            "mediaTrimestre": 15.5
+          },
+          {
+            "numero": 2,
+            "notaProva": 15.0,
+            "avaliacoesContinuas": [14.0, 15.0, 16.0],
+            "mediaAvaliacao": 15.0,
+            "mediaTrimestre": 15.0
+          },
+          {
+            "numero": 3,
+            "notaProva": 14.0,
+            "avaliacoesContinuas": [14.0, 14.0, 13.0],
+            "mediaAvaliacao": 13.67,
+            "mediaTrimestre": 13.84
+          }
+        ],
+        "mediaGeral": 14.78
+      },
+      {
+        "disciplina": "Fisica",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 16.0,
+            "avaliacoesContinuas": [15.0, 16.0, 15.0],
+            "mediaAvaliacao": 15.33,
+            "mediaTrimestre": 15.67
+          },
+          {
+            "numero": 2,
+            "notaProva": 15.0,
+            "avaliacoesContinuas": [15.0, 14.0, 16.0],
+            "mediaAvaliacao": 15.0,
+            "mediaTrimestre": 15.0
+          },
+          {
+            "numero": 3,
+            "notaProva": 14.0,
+            "avaliacoesContinuas": [14.0, 13.0, 15.0],
+            "mediaAvaliacao": 14.0,
+            "mediaTrimestre": 14.0
+          }
+        ],
+        "mediaGeral": 14.89
+      },
+      {
+        "disciplina": "Matematica",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 16.0,
+            "avaliacoesContinuas": [15.0, 16.0, 16.0],
+            "mediaAvaliacao": 15.67,
+            "mediaTrimestre": 15.84
+          },
+          {
+            "numero": 2,
+            "notaProva": 15.0,
+            "avaliacoesContinuas": [15.0, 15.0, 14.0],
+            "mediaAvaliacao": 14.67,
+            "mediaTrimestre": 14.84
+          },
+          {
+            "numero": 3,
+            "notaProva": 14.0,
+            "avaliacoesContinuas": [13.0, 14.0, 14.0],
+            "mediaAvaliacao": 13.67,
+            "mediaTrimestre": 13.84
+          }
+        ],
+        "mediaGeral": 14.84
+      }
+    ]
+  },
+  {
+    "id": "EST003",
+    "nome": "Pedro Mendes",
+    "email": "pedro.mendes@ipikk.ao",
+    "senha": "senha123",
+    "turma": "C1",
+    "ano": 1,
+    "classe": "10ª",
+    "curso": "Construção Civil",
+    "disciplinas": [
+      {
+        "nome": "Desenho Técnico",
+        "professor": "Arq. Sofia",
+        "horario": "terça 09:00-11:00",
+        "sala": "Lab de Desenho"
+      },
+      {
+        "nome": "Português",
+        "professor": "Eng. Roberto",
+        "horario": "quinta 14:00-16:00",
+        "sala": "Sala 15"
+      },
+      {
+        "nome": "Matematica",
+        "professor": "Eng. Marisa",
+        "horario": "segunda 10:00-12:00",
+        "sala": "Sala 15"
+      }
+    ],
+    "notas": [
+      {
+        "disciplina": "Desenho Técnico",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 16.0,
+            "avaliacoesContinuas": [15.0, 16.0, 14.0],
+            "mediaAvaliacao": 15.0,
+            "mediaTrimestre": 15.5
+          },
+          {
+            "numero": 2,
+            "notaProva": 14.0,
+            "avaliacoesContinuas": [14.0, 13.0, 13.0],
+            "mediaAvaliacao": 13.33,
+            "mediaTrimestre": 13.67
+          },
+          {
+            "numero": 3,
+            "notaProva": 13.0,
+            "avaliacoesContinuas": [12.0, 12.0, 11.0],
+            "mediaAvaliacao": 11.67,
+            "mediaTrimestre": 12.34
+          }
+        ],
+        "mediaGeral": 13.84
+      },
+      {
+        "disciplina": "Português",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 13.0,
+            "avaliacoesContinuas": [13.0, 12.0, 12.0],
+            "mediaAvaliacao": 12.33,
+            "mediaTrimestre": 12.67
+          },
+          {
+            "numero": 2,
+            "notaProva": 12.0,
+            "avaliacoesContinuas": [11.0, 12.0, 12.0],
+            "mediaAvaliacao": 11.67,
+            "mediaTrimestre": 11.84
+          },
+          {
+            "numero": 3,
+            "notaProva": 10.0,
+            "avaliacoesContinuas": [9.0, 10.0, 9.0],
+            "mediaAvaliacao": 9.33,
+            "mediaTrimestre": 9.67
+          }
+        ],
+        "mediaGeral": 11.39
+      },
+      {
+        "disciplina": "Matematica",
+        "trimestres": [
+          {
+            "numero": 1,
+            "notaProva": 10.0,
+            "avaliacoesContinuas": [10.0, 11.0, 9.0],
+            "mediaAvaliacao": 10.0,
+            "mediaTrimestre": 10.0
+          },
+          {
+            "numero": 2,
+            "notaProva": 11.0,
+            "avaliacoesContinuas": [10.0, 11.0, 10.0],
+            "mediaAvaliacao": 10.33,
+            "mediaTrimestre": 10.67
+          },
+          {
+            "numero": 3,
+            "notaProva": 10.0,
+            "avaliacoesContinuas": [10.0, 9.0, 9.0],
+            "mediaAvaliacao": 9.33,
+            "mediaTrimestre": 9.67
+          }
+        ],
+        "mediaGeral": 10.11
+      }
+    ]
+  }
+]
