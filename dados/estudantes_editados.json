@@ -1,9 +1,9 @@
 [
   {
     "id": "EST001",
-    "nome": "João Silva",
-    "email": "joao.silva@ipikk.ao",
-    "senha": "senha123",
+    "nome": "root",
+    "email": "root@ipikk.ao",
+    "senha": "root",
     "turma": "Inf10AM",
     "ano": 1,
     "classe": "10ª",

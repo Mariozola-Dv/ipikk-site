@@ -12,5 +12,12 @@
     "email": "isabel.costa@ipikk.ao",
     "senha": "admin123",
     "funcao": "Coordenadora de Cursos"
+  },
+  {
+    "id": "COORD000",
+    "nome": "root",
+    "email": "root@ipikk.ao",
+    "senha": "root",
+    "funcao": "ADMIN"
   }
 ]
