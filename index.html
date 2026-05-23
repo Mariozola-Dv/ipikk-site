@@ -6,6 +6,8 @@
     <title>IPIIK-NV</title>
 
     <!-- Links que sustentam o index do site -->
+    <link rel="stylesheet" href="estilos/chat.css">
+    
     <link rel="stylesheet" href="estilos/style.css">
     <link rel="shortcut icon" href="ipikk.png" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -928,9 +930,229 @@
 
 
 
+
+
+
     <script src="script/login.js"></script>
     <script src="script/topo.js"></script>
     <script src="script/escolas.js"></script>
+
+
+
+    <!-- CHAT SIMPLES IPIKK -->
+<div id="chat-ipikk">
+
+    <!-- Botão -->
+    <button id="abrir-chat">
+        💬
+    </button>
+
+    <!-- Caixa -->
+    <div id="caixa-chat">
+
+        <!-- Topo -->
+        <div class="topo-chat">
+            <span>Assistente IPIKK</span>
+
+            <button id="fechar-chat">
+                ✖
+            </button>
+        </div>
+
+        <!-- Mensagens -->
+        <div class="mensagens-chat" id="mensagens-chat">
+
+            <div class="mensagem bot">
+                👋 Olá! Bem-vindo ao IPIKK.<br><br>
+
+                Posso ajudar com:
+                <br>• Cursos
+                <br>• Matrículas
+                <br>• Contactos
+                <br>• Localização
+            </div>
+
+        </div>
+
+        <!-- Input -->
+        <div class="input-chat">
+            <input type="text" id="input-chat" placeholder="Digite aqui...">
+
+            <button id="enviar-chat">
+                ➤
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const abrirChat = document.getElementById("abrir-chat");
+    const fecharChat = document.getElementById("fechar-chat");
+    const caixaChat = document.getElementById("caixa-chat");
+    const enviarChat = document.getElementById("enviar-chat");
+    const inputChat = document.getElementById("input-chat");
+    const mensagensChat = document.getElementById("mensagens-chat");
+
+    if (!abrirChat || !fecharChat || !caixaChat || !enviarChat || !inputChat || !mensagensChat) {
+        console.warn("Chat: elementos não encontrados");
+        return;
+    }
+
+    /* =========================
+        MEMÓRIA SIMPLES (CONTEXTO)
+    ========================= */
+    let contextoUltimo = null;
+
+    /* =========================
+        BASE DE CONHECIMENTO IA
+    ========================= */
+    const IA = {
+
+        saudacoes: {
+            patterns: ["olá", "ola", "oi", "hey", "hello", "bom dia", "boa tarde", "boa noite", "como estás", "como estas"],
+            response: [
+                "👋 Olá! Estou aqui para te ajudar. Podes perguntar sobre cursos, diretor ou localização.",
+                "👋 Oi! Diz-me o que precisas saber sobre o IPIKK.",
+                "🙂 Olá! Estou pronto para responder as tuas dúvidas."
+            ]
+        },
+
+        diretor: {
+            patterns: ["diretor", "director", "quem é o diretor", "quem é o director"],
+            response: "👨‍🏫 O diretor do Instituto Politécnico é o  Ferreira Manuel Fragoso."
+        },
+
+        localizacao: {
+            patterns: ["onde fica", "localização", "localizado", "ipikk", "onde está"],
+            response: "📍 O IPIKK está localizado em Luanda, Kilamba Kiaxi, bairro Nova Vida, Angola."
+        },
+
+        cursos: {
+            patterns: ["curso", "cursos", "quantos cursos", "formação"],
+            response: "📚 O IPIKK oferece cursos em Informática, Electricidade, Construção Civil, Mecânica, Gestão de Sistemas e mais."
+        },
+
+        matriculas: {
+            patterns: ["matrícula", "matriculas", "inscrição", "inscrições"],
+            response: "📝 As matrículas geralmente abrem no início de cada semestre académico."
+        },
+
+        sentimento: {
+            patterns: ["obrigado", "obrigada", "thanks", "valeu"],
+            response: "😊 De nada! Estou aqui para ajudar sempre que precisares."
+        }
+    };
+
+    /* =========================
+        GERADOR IA INTELIGENTE
+    ========================= */
+    function gerarResposta(msg) {
+
+        const texto = msg.toLowerCase();
+
+        // 1. saudação flexível
+        for (let item of Object.values(IA)) {
+            if (item.patterns) {
+                if (item.patterns.some(p => texto.includes(p))) {
+
+                    // se for saudação, resposta aleatória
+                    if (Array.isArray(item.response)) {
+                        return item.response[Math.floor(Math.random() * item.response.length)];
+                    }
+
+                    contextoUltimo = item;
+                    return item.response;
+                }
+            }
+        }
+
+        // 2. lógica contextual simples
+        if (contextoUltimo && texto.includes("mais")) {
+            return "📌 Posso dar mais detalhes sobre isso se quiseres. Especifica melhor a tua pergunta.";
+        }
+
+        // 3. fallback inteligente
+        return "🤖 Ainda não tenho uma resposta precisa para isso, mas posso ajudar com cursos, diretor, localização ou matrículas.";
+    }
+
+    /* =========================
+        UX: TYPING IA
+    ========================= */
+    function botTyping(callback) {
+
+        const typing = document.createElement("div");
+        typing.className = "mensagem bot typing";
+        typing.innerHTML = "🧠 A pensar como IA...";
+
+        mensagensChat.appendChild(typing);
+        mensagensChat.scrollTop = mensagensChat.scrollHeight;
+
+        setTimeout(() => {
+            typing.remove();
+            callback();
+        }, 900);
+    }
+
+    /* =========================
+        ENVIAR MENSAGEM
+    ========================= */
+    function enviarMensagem() {
+
+        const texto = inputChat.value.trim();
+        if (!texto) return;
+
+        mensagensChat.innerHTML += `
+            <div class="mensagem usuario">${texto}</div>
+        `;
+
+        inputChat.value = "";
+        mensagensChat.scrollTop = mensagensChat.scrollHeight;
+
+        botTyping(() => {
+
+            const resposta = gerarResposta(texto);
+
+            mensagensChat.innerHTML += `
+                <div class="mensagem bot">${resposta}</div>
+            `;
+
+            mensagensChat.scrollTop = mensagensChat.scrollHeight;
+        });
+    }
+
+    /* =========================
+        EVENTOS
+    ========================= */
+    abrirChat.addEventListener("click", () => {
+        caixaChat.style.display = "flex";
+    });
+
+    fecharChat.addEventListener("click", () => {
+        caixaChat.style.display = "none";
+    });
+
+    enviarChat.addEventListener("click", enviarMensagem);
+
+    inputChat.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            enviarMensagem();
+        }
+    });
+
+});
+</script>
+
+
+
+
+
 
 
 

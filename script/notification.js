@@ -1,86 +1,82 @@
 class NotificationManager {
     constructor() {
         this.container = null;
-        this.inicializar();
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", () => this.inicializar());
+        } else {
+            this.inicializar();
+        }
     }
-    
+
     inicializar() {
-        // Criar container se não existir
-        if (!document.getElementById('notification-container')) {
-            const container = document.createElement('div');
+        let container = document.getElementById('notification-container');
+
+        if (!container) {
+            container = document.createElement('div');
             container.id = 'notification-container';
             container.className = 'notification-container';
             document.body.appendChild(container);
         }
-        this.container = document.getElementById('notification-container');
+
+        this.container = container;
     }
-    
+
     show(tipo, titulo, mensagem, duracao = 3000) {
+        if (!this.container) return;
+
         const notificacao = document.createElement('div');
         notificacao.className = `notification ${tipo}`;
-        
-        // Ícones por tipo
+
         const iconMap = {
             success: 'fa-check-circle',
             error: 'fa-exclamation-circle',
             warning: 'fa-exclamation-triangle',
             info: 'fa-info-circle'
         };
-        
+
         notificacao.innerHTML = `
             <div class="notification-icon">
-                <i class="fas ${iconMap[tipo]}"></i>
+                <i class="fas ${iconMap[tipo] || iconMap.info}"></i>
             </div>
             <div class="notification-content">
                 <div class="notification-title">${titulo}</div>
                 <div class="notification-message">${mensagem}</div>
             </div>
-            <button class="notification-close">
-                <i class="fas fa-times"></i>
-            </button>
+            <button class="notification-close">&times;</button>
             <div class="notification-progress"></div>
         `;
-        
+
         this.container.appendChild(notificacao);
-        
-        // Botão de fechar
+
         notificacao.querySelector('.notification-close').addEventListener('click', () => {
             this.remover(notificacao);
         });
-        
-        // Auto-remover após duracao
+
         if (duracao > 0) {
-            setTimeout(() => {
-                this.remover(notificacao);
-            }, duracao);
+            setTimeout(() => this.remover(notificacao), duracao);
         }
-        
+
         return notificacao;
     }
-    
-    sucesso(titulo, mensagem, duracao = 3000) {
-        return this.show('success', titulo, mensagem, duracao);
-    }
-    
-    erro(titulo, mensagem, duracao = 3000) {
-        return this.show('error', titulo, mensagem, duracao);
-    }
-    
-    aviso(titulo, mensagem, duracao = 3000) {
-        return this.show('warning', titulo, mensagem, duracao);
-    }
-    
-    info(titulo, mensagem, duracao = 3000) {
-        return this.show('info', titulo, mensagem, duracao);
-    }
-    
+
+    sucesso(t, m, d) { return this.show('success', t, m, d); }
+    erro(t, m, d) { return this.show('error', t, m, d); }
+    aviso(t, m, d) { return this.show('warning', t, m, d); }
+    info(t, m, d) { return this.show('info', t, m, d); }
+
     remover(notificacao) {
+        if (!notificacao) return;
+
         notificacao.classList.add('removing');
+
         setTimeout(() => {
             notificacao.remove();
         }, 300);
     }
 }
 
-// Instância global
-const notificationManager = new NotificationManager();
+// Evita duplicação global
+if (!window.notificationManager) {
+    window.notificationManager = new NotificationManager();
+}
