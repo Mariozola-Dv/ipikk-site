@@ -1,39 +1,43 @@
-// Helper para upload de imagens de notícias
-
 async function uploadImagemNoticia(file) {
     if (!file) return '';
 
-    try {
-        const reader = new FileReader();
+    const readFileAsBase64 = (file) => {
         return new Promise((resolve, reject) => {
-            reader.onload = async (ev) => {
-                const base64 = ev.target.result;
-                try {
-                    const resp = await fetch('http://localhost:3001/api/upload', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            fileName: file.name,
-                            base64Data: base64
-                        })
-                    });
+            const reader = new FileReader();
 
-                    if (resp.ok) {
-                        const data = await resp.json();
-                        resolve(data.path); // Retorna caminho relativo
-                    } else {
-                        reject(new Error('Erro ao fazer upload'));
-                    }
-                } catch (err) {
-                    console.warn('API de upload indisponível, usando base64 local', err);
-                    resolve(base64); // Fallback: usar base64
-                }
-            };
-            reader.onerror = () => reject(new Error('Erro ao ler arquivo'));
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+
             reader.readAsDataURL(file);
         });
+    };
+
+    try {
+        const base64 = await readFileAsBase64(file);
+
+        // ⚠️ IMPORTANTE: trocar depois por URL de produção
+        const API_URL = window.location.hostname === "localhost"
+            ? "http://localhost:3001/api/upload"
+            : "https://SEU_BACKEND_PRODUCAO/api/upload";
+
+        const resp = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                fileName: file.name,
+                base64Data: base64
+            })
+        });
+
+        if (!resp.ok) {
+            throw new Error('Erro no upload');
+        }
+
+        const data = await resp.json();
+        return data.path || base64;
+
     } catch (err) {
-        console.error('Erro ao fazer upload de imagem:', err);
+        console.warn('Upload falhou, usando fallback base64', err);
         return '';
     }
 }

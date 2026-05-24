@@ -1,17 +1,30 @@
+document.addEventListener("DOMContentLoaded", () => {
 
+    const voltar = document.getElementById('topo');
 
-window.onscroll = function volt(){
-    var voltar = document.getElementById('topo')
-
-    if (scrollY > innerHeight){
-        voltar.style.display = 'block'
+    if (!voltar) {
+        console.warn("Botão #topo não encontrado");
+        return;
     }
-    else{
-        voltar.style.display = 'none'
+
+    function handleScroll() {
+        if (window.scrollY > window.innerHeight) {
+            voltar.style.display = 'block';
+        } else {
+            voltar.style.display = 'none';
+        }
     }
-}
 
-document.getElementById('topo').addEventListener('click', function vol(){
-    window.scrollTo({top: 0, behavior: 'smooth'})
-})
+    window.addEventListener('scroll', handleScroll);
 
+    voltar.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // estado inicial
+    handleScroll();
+
+});
